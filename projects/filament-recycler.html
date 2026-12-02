@@ -33,7 +33,7 @@
         <p class="crumbs mono reveal"><a href="../index.html#projects">← All projects</a></p>
         <h1 class="reveal">3D Print Filament Recycler</h1>
         <p class="lede reveal">The project that started it all. A machine to recycle failed 3D prints, now carried on by the STEMbassadors makerspace.</p>
-        <div class="stats reveal"><div><b>0</b><span>experience at the start</span></div><div><b>100%</b><span>designed by me</span></div><div><b>1</b><span>non-profit carrying it on</span></div></div>
+        <div class="stats reveal"><div><b>0</b><span>experience at the start</span></div><div><b>100%</b><span>designed by me</span></div><div><b>140</b><span>ft·lbf of designed shaft torque</span></div></div>
       </div>
       <div class="media reveal"><img src="../images/recycler/shredder-built.jpg" alt="3D Print Filament Recycler"></div>
     </div>
@@ -90,12 +90,46 @@
         <section class="chapter" id="design">
           <p class="eyebrow mono reveal">Chapter 03 · Final design</p>
           <h2 class="reveal">Every part, designed by me.</h2>
-          <div class="text reveal">
-            <p>I did all of the design work myself in SolidWorks. A motor drives the shredder through a chain and sprockets, with the whole machine mounted on a single base plate.</p>
+          <div class="split">
+            <div class="text reveal">
+              <p>I did all of the design work myself in SolidWorks. The full recycler is planned as three stages that take failed prints and support material all the way back to usable filament. The dual shaft shredder is the first stage, and it is the one I built.</p>
+            </div>
+            <ol class="steps reveal">
+              <li><div><b>Shred</b>A dual shaft shredder with hooked blades tears large failed prints into small fragments.</div></li>
+              <li><div><b>Granulate</b>Rotating knives cut against stationary bed knives over a curved perforated screen, bringing particles down to 5 mm or smaller.</div></li>
+              <li><div><b>Extrude</b>The granulated PLA is melted and pulled into new filament.</div></li>
+            </ol>
           </div>
 <div class="gallery cad single reveal">
   <figure style="--r:1.332"><img src="../images/recycler/cad-full-assembly.jpg" alt="Full final assembly with motor, chain drive and shredder" loading="lazy" decoding="async"><figcaption>Full final assembly with motor, chain drive and shredder</figcaption></figure>
 </div>
+          <p class="gallery-label mono reveal">Shredder specs</p>
+          <div class="bom reveal" style="grid-template-columns:repeat(4,1fr);margin-top:1.25rem">
+            <div><b>AR500 steel</b><span>Hooked cutting blades</span></div>
+            <div><b>3.65 in</b><span>Blade outer diameter</span></div>
+            <div><b>2.10 in</b><span>Spacer outer diameter</span></div>
+            <div><b>3.00 in</b><span>Shaft center to center</span></div>
+            <div><b>1 in keyed</b><span>Shafts</span></div>
+            <div><b>UCFL205-16</b><span>Flange bearings</span></div>
+            <div><b>About 1 HP</b><span>Repurposed hoist motor, 120 VAC, 8 A</span></div>
+            <div><b>15T to 60T</b><span>Chain and sprocket drive</span></div>
+          </div>
+          <p class="gallery-label mono reveal">Trading speed for torque</p>
+          <div class="split" style="margin-top:1.25rem">
+            <div class="text reveal">
+              <p>Shredding plastic takes high torque at low speed, not raw speed. Instead of buying an expensive industrial gearmotor, I repurposed the motor from an electric cable hoist (Pittsburgh Automotive 62854). Its built in gearbox puts out an estimated 60 to 70 RPM and 35 to 40 ft·lbf.</p>
+              <p>A chain drive with a 15 tooth driving sprocket and a 60 tooth driven sprocket adds a <strong>4 to 1 reduction</strong>. That cuts the shaft speed to about 16 RPM and multiplies the torque by four. With an assumed 95% chain efficiency, the cutter shafts see about <strong>140 ft·lbf</strong>.</p>
+              <p>The motor doesn't gain any horsepower. The sprockets trade rotational speed for torque through mechanical advantage, which puts more cutting force at every blade tooth, makes the motor less likely to stall, and lets the shredder take on thicker pieces.</p>
+            </div>
+            <div class="bom reveal" style="grid-template-columns:1fr;margin:0">
+              <div><b>65 RPM · 37.5 ft·lbf</b><span>Hoist gearbox output (estimated)</span></div>
+              <div><b>60 ÷ 15 = 4</b><span>Sprocket reduction</span></div>
+              <div><b>16 RPM · 142 ft·lbf</b><span>At the cutter shafts, 95% chain efficiency</span></div>
+            </div>
+          </div>
+          <div class="text reveal" style="margin-top:2rem">
+            <p>Getting the blades to cut cleanly meant working through blade thickness, axial and radial clearances, manufacturing tolerances, shims, thrust bearings and shaft collars. The design is meant to be checked for shaft torsion, keyway shear and blade tooth bending, along with FEA, and the hoist's 20% duty cycle (2 minutes on, 8 off) sets how long it can run before it needs to cool.</p>
+          </div>
           <p class="gallery-label mono reveal">Along the way</p>
 <div class="gallery cad reveal">
   <figure style="--r:1.278"><img src="../images/recycler/cad-final.jpg" alt="Shredder assembly" loading="lazy" decoding="async"><figcaption>Shredder assembly</figcaption></figure>
@@ -165,7 +199,7 @@
 <footer class="contact" id="contact">
   <div class="wrap">
     <p class="mono" style="color:var(--on-dark-2)">Contact</p>
-    <h2 class="reveal">Let's build<br>something <em>real.</em></h2>
+    <h2 class="reveal">Get in touch.</h2>
     <p class="lede reveal">Questions about a project, internships, or anything else? I'd love to hear from you.</p>
     <div class="links reveal">
       <a class="btn" href="mailto:anthony.madrigal@usc.edu">anthony.madrigal@usc.edu <span class="arrow">→</span></a>

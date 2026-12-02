@@ -44,7 +44,7 @@ def contact(prefix):
     return f'''<footer class="contact" id="contact">
   <div class="wrap">
     <p class="mono" style="color:var(--on-dark-2)">Contact</p>
-    <h2 class="reveal">Let's build<br>something <em>real.</em></h2>
+    <h2 class="reveal">Get in touch.</h2>
     <p class="lede reveal">Questions about a project, internships, or anything else? I'd love to hear from you.</p>
     <div class="links reveal">
       <a class="btn" href="mailto:anthony.madrigal@usc.edu">anthony.madrigal@usc.edu <span class="arrow">→</span></a>
@@ -145,7 +145,7 @@ def build_home():
       </div>
       <div class="hero-stack reveal">
         <a class="a" href="projects/dr-pepper-can.html"><figure><img src="images/can/scale.jpg" alt="Anthony with the finished 43-inch Dr. Pepper can"><span class="tag mono">43" Dr. Pepper can</span></figure></a>
-        <a class="b" href="projects/filament-recycler.html"><figure><img src="images/recycler/cad-full-assembly.jpg" alt="SolidWorks render of the filament recycler's shredder"><span class="tag mono">Shredder CAD</span></figure></a>
+        <a class="b" href="projects/dr-pepper-can.html"><figure><img src="images/can/cad-frame.jpg" alt="SolidWorks model of the Dr. Pepper can's frame"><span class="tag mono">SolidWorks frame</span></figure></a>
       </div>
     </div>
     <div class="scroll-cue mono">Scroll</div>
@@ -170,7 +170,7 @@ def build_home():
             <div class="stats">
               <div><b>43"</b><span>tall</span></div>
               <div><b>20</b><span>days, start to finish</span></div>
-              <div><b>9 V</b><span>single power supply</span></div>
+              <div><b>5</b><span>step automated cycle</span></div>
             </div>
             <p class="go" style="margin:2rem 0 0;color:var(--on-dark)">Read the story <span class="arrow">→</span></p>
           </div>
@@ -335,7 +335,7 @@ can_chapters = [
 ]
 build_project(PROJECTS[0], 'images/can/hero.jpg',
     'A 43-inch tall, self-opening soda can, taken from idea to finished video in 20 days.',
-    [('43"', 'tall'), ('20', 'days'), ('9 V', 'single supply')], can_chapters,
+    [('43"', 'tall'), ('20', 'days'), ('5', 'step automated cycle')], can_chapters,
     dict(img='images/can/final.jpg', alt='The finished Dr. Pepper can', title='Done in 20 days.',
          text='Ideation, CAD, coding, wiring, fabrication, sourcing, assembly and cosmetics. One person, one deadline, one very large can.'),
     PROJECTS[1])
@@ -357,10 +357,44 @@ rec_chapters = [
         gallery([('images/recycler/early-iso.jpg', 'Isometric view'), ('images/recycler/early-front.jpg', 'Front view'), ('images/recycler/early-top.jpg', 'Top view'), ('images/recycler/early-right.jpg', 'Right view')], P, 'cad') + '\n' +
         '          <p class="gallery-label mono reveal">Parts</p>\n' +
         gallery([('images/recycler/early-blade.jpg', 'Blade'), ('images/recycler/early-spacer.jpg', 'Spacer'), ('images/recycler/early-wall-quarter.jpg', '1/4" wall'), ('images/recycler/early-wall-five-eighths.jpg', '5/8" wall'), ('images/recycler/early-baseplate.jpg', 'Base plate')], P, 'cad')),
-    chapter('design', 'Final design', 'Chapter 03 · Final design', 'Every part, designed by me.', f'''          <div class="text reveal">
-            <p>I did all of the design work myself in SolidWorks. A motor drives the shredder through a chain and sprockets, with the whole machine mounted on a single base plate.</p>
+    chapter('design', 'Final design', 'Chapter 03 · Final design', 'Every part, designed by me.', f'''          <div class="split">
+            <div class="text reveal">
+              <p>I did all of the design work myself in SolidWorks. The full recycler is planned as three stages that take failed prints and support material all the way back to usable filament. The dual shaft shredder is the first stage, and it is the one I built.</p>
+            </div>
+            <ol class="steps reveal">
+              <li><div><b>Shred</b>A dual shaft shredder with hooked blades tears large failed prints into small fragments.</div></li>
+              <li><div><b>Granulate</b>Rotating knives cut against stationary bed knives over a curved perforated screen, bringing particles down to 5 mm or smaller.</div></li>
+              <li><div><b>Extrude</b>The granulated PLA is melted and pulled into new filament.</div></li>
+            </ol>
           </div>''' + '\n' +
         gallery([('images/recycler/cad-full-assembly.jpg', 'Full final assembly with motor, chain drive and shredder')], P, 'cad') + '\n' +
+        '''          <p class="gallery-label mono reveal">Shredder specs</p>
+          <div class="bom reveal" style="grid-template-columns:repeat(4,1fr);margin-top:1.25rem">
+            <div><b>AR500 steel</b><span>Hooked cutting blades</span></div>
+            <div><b>3.65 in</b><span>Blade outer diameter</span></div>
+            <div><b>2.10 in</b><span>Spacer outer diameter</span></div>
+            <div><b>3.00 in</b><span>Shaft center to center</span></div>
+            <div><b>1 in keyed</b><span>Shafts</span></div>
+            <div><b>UCFL205-16</b><span>Flange bearings</span></div>
+            <div><b>About 1 HP</b><span>Repurposed hoist motor, 120 VAC, 8 A</span></div>
+            <div><b>15T to 60T</b><span>Chain and sprocket drive</span></div>
+          </div>
+          <p class="gallery-label mono reveal">Trading speed for torque</p>
+          <div class="split" style="margin-top:1.25rem">
+            <div class="text reveal">
+              <p>Shredding plastic takes high torque at low speed, not raw speed. Instead of buying an expensive industrial gearmotor, I repurposed the motor from an electric cable hoist (Pittsburgh Automotive 62854). Its built in gearbox puts out an estimated 60 to 70 RPM and 35 to 40 ft·lbf.</p>
+              <p>A chain drive with a 15 tooth driving sprocket and a 60 tooth driven sprocket adds a <strong>4 to 1 reduction</strong>. That cuts the shaft speed to about 16 RPM and multiplies the torque by four. With an assumed 95% chain efficiency, the cutter shafts see about <strong>140 ft·lbf</strong>.</p>
+              <p>The motor doesn't gain any horsepower. The sprockets trade rotational speed for torque through mechanical advantage, which puts more cutting force at every blade tooth, makes the motor less likely to stall, and lets the shredder take on thicker pieces.</p>
+            </div>
+            <div class="bom reveal" style="grid-template-columns:1fr;margin:0">
+              <div><b>65 RPM · 37.5 ft·lbf</b><span>Hoist gearbox output (estimated)</span></div>
+              <div><b>60 ÷ 15 = 4</b><span>Sprocket reduction</span></div>
+              <div><b>16 RPM · 142 ft·lbf</b><span>At the cutter shafts, 95% chain efficiency</span></div>
+            </div>
+          </div>
+          <div class="text reveal" style="margin-top:2rem">
+            <p>Getting the blades to cut cleanly meant working through blade thickness, axial and radial clearances, manufacturing tolerances, shims, thrust bearings and shaft collars. The design is meant to be checked for shaft torsion, keyway shear and blade tooth bending, along with FEA, and the hoist's 20% duty cycle (2 minutes on, 8 off) sets how long it can run before it needs to cool.</p>
+          </div>''' + '\n' +
         '          <p class="gallery-label mono reveal">Along the way</p>\n' +
         gallery([('images/recycler/cad-final.jpg', 'Shredder assembly'), ('images/recycler/cad-shredder.jpg', 'Shredder with motor')], P, 'cad')),
     chapter('build', 'Making it', 'Chapter 04 · Making it', 'Make what you can. Outsource what you can\'t.', f'''          <div class="split">
@@ -391,7 +425,7 @@ rec_chapters = [
 ]
 build_project(PROJECTS[1], 'images/recycler/shredder-built.jpg',
     'The project that started it all. A machine to recycle failed 3D prints, now carried on by the STEMbassadors makerspace.',
-    [('0', 'experience at the start'), ('100%', 'designed by me'), ('1', 'non-profit carrying it on')], rec_chapters,
+    [('0', 'experience at the start'), ('100%', 'designed by me'), ('140', 'ft·lbf of designed shaft torque')], rec_chapters,
     None, PROJECTS[2])
 
 # --- Turret ----------------------------------------------------------------

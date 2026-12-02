@@ -413,3 +413,8 @@ p { margin: 0 0 1em; }
   .hero-stack .tag { font-size: .62rem; padding: .3rem .5rem; }
   .hero-stack .b img { padding-top: 2rem; }
 }
+
+/* Spec grids set their own column count inline; on phones always use two columns */
+@media (max-width: 900px) {
+  .bom[style*="repeat(4"] { grid-template-columns: 1fr 1fr !important; }
+}

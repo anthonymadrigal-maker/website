@@ -418,3 +418,19 @@ p { margin: 0 0 1em; }
 @media (max-width: 900px) {
   .bom[style*="repeat(4"] { grid-template-columns: 1fr 1fr !important; }
 }
+
+/* --- Group projects ------------------------------------------------------ */
+.project-row .role { color: var(--accent); margin: 0 0 .6rem; }
+.project-row .thumb.cad { background: #f1f2f5; }
+.project-row .thumb.cad img { object-fit: contain; padding: .75rem; }
+.p-hero .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 34rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #34312c; }
+.p-hero .team b { display: block; font-family: var(--font-display); font-size: 1.15rem; color: var(--on-dark); line-height: 1.2; }
+.p-hero .team span { color: var(--on-dark-2); font-size: .85rem; }
+/* CAD renders in the hero show whole, on a light card */
+.p-hero .media.cad { height: auto; aspect-ratio: 4 / 3; background: #eef0f4; display: grid; place-items: center; }
+.p-hero .media.cad img { object-fit: contain; padding: 1.5rem; }
+@media (max-width: 900px) {
+  .p-hero .team { gap: 1rem; }
+  .p-hero .team b { font-size: 1rem; }
+  .p-hero .media.cad { aspect-ratio: 4 / 3; }
+}

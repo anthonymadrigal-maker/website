@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andromeda | Anthony Madrigal</title>
+<meta name="description" content="A 30 pound vertical spinner combat robot for USC&#x27;s Advanced Robotic Combat team. I ran the FEA on its weapon uprights and front rails to find out how much material pocketing could safely remove.">
+<meta property="og:title" content="Andromeda | Anthony Madrigal">
+<meta property="og:description" content="A 30 pound vertical spinner combat robot for USC&#x27;s Advanced Robotic Combat team. I ran the FEA on its weapon uprights and front rails to find out how much material pocketing could safely remove.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316140f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='%23f4f1ea'%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="top" class="project">
+<div class="read-progress" aria-hidden="true"></div>
+<header class="site-header on-dark">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Anthony Madrigal</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="p-hero">
+    <div class="wrap">
+      <div>
+        <p class="crumbs mono reveal"><a href="../index.html#group">← All projects</a></p>
+        <h1 class="reveal">Andromeda</h1>
+        <p class="lede reveal">A 30 pound vertical spinner combat robot built by USC's Advanced Robotic Combat team. My part was the FEA that decided how much of the chassis could be pocketed away.</p>
+        <div class="stats reveal"><div><b>0.66 lb</b><span>cut from the weapon uprights</span></div><div><b>13.1 kN</b><span>impact load simulated</span></div><div><b>243 mph</b><span>weapon tip speed</span></div></div>
+        <div class="team reveal"><div><b>USC ARC</b><span>Team</span></div><div><b>FEA and pocketing</b><span>My role</span></div><div><b>Nov 2026</b><span>Critical design review</span></div></div>
+      </div>
+      <div class="media reveal cad"><img src="../images/andromeda/iso-forks.jpg" alt="Andromeda"></div>
+    </div>
+    <a class="story-cue" href="#robot"><span>Scroll to read the full story</span><span class="chev" aria-hidden="true">↓</span></a>
+  </section>
+
+  <div class="wrap">
+    <div class="story">
+      <aside class="rail" aria-label="Chapters">
+        <ol>
+          <span class="progress" aria-hidden="true"></span>
+        <li><a href="#robot"><small>01</small>The robot</a></li>
+        <li><a href="#role"><small>02</small>My role</a></li>
+        <li><a href="#pocketing"><small>03</small>Pocketing</a></li>
+        <li><a href="#static"><small>04</small>Static FEA</a></li>
+        <li><a href="#impact"><small>05</small>Impact</a></li>
+        </ol>
+      </aside>
+      <div>
+        <section class="chapter" id="robot">
+          <p class="eyebrow mono reveal">Chapter 01 · The robot</p>
+          <h2 class="reveal">A 30 pound vertical spinner.</h2>
+          <div class="split">
+            <div class="text reveal">
+              <p>Andromeda is a 30 pound combat robot designed by USC's Advanced Robotic Combat team (ARC). It's a vertical spinner. A single tooth AR500 blade, 10.25 in across, spins up in under two and a half seconds to a tip speed of 243 mph and stores more than 5 kJ of energy.</p>
+              <p>When that blade lands a hit, a lot of the energy comes straight back into the robot, through the weapon shaft and into the parts that hold it.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr 1fr">
+              <div><b>243 mph</b><span>Blade tip speed</span></div>
+              <div><b>5.56 kJ</b><span>Stored blade energy</span></div>
+              <div><b>2.44 s</b><span>Weapon spin up</span></div>
+              <div><b>15.6 mph</b><span>Top drive speed</span></div>
+              <div><b>28.2 lb</b><span>With forks (29.6 lb with plow)</span></div>
+              <div><b>2 × 6S</b><span>Battery packs</span></div>
+            </div>
+          </div>
+<div class="gallery cad reveal">
+  <figure style="--r:1.848"><img src="../images/andromeda/iso-forks.jpg" alt="Andromeda with forks" loading="lazy" decoding="async"><figcaption>Andromeda with forks</figcaption></figure>
+  <figure style="--r:1.691"><img src="../images/andromeda/iso-plow.jpg" alt="Andromeda with the front plow" loading="lazy" decoding="async"><figcaption>Andromeda with the front plow</figcaption></figure>
+  <figure style="--r:1.533"><img src="../images/andromeda/side-forks.jpg" alt="Side view with forks" loading="lazy" decoding="async"><figcaption>Side view with forks</figcaption></figure>
+  <figure style="--r:1.404"><img src="../images/andromeda/side-plow.jpg" alt="Side view with plow" loading="lazy" decoding="async"><figcaption>Side view with plow</figcaption></figure>
+</div>
+        </section>
+        <section class="chapter" id="role">
+          <p class="eyebrow mono reveal">Chapter 02 · My role</p>
+          <h2 class="reveal">Every gram counts.</h2>
+          <div class="text reveal">
+            <p>With a hard 30 pound limit, every bit of weight saved can go into armor or the weapon instead. Pocketing, cutting away material a part doesn't need, is one of the main ways to find it. But every pocket also removes material that might be carrying load.</p>
+            <p>My part of the project was finding that balance. I ran FEA on the chassis parts that take the weapon's hits, the left and right weapon uprights and the front rails, with and without pocketing. The goal was to see how much material could come out and whether the parts would still survive. The chassis is 6061-T6 aluminum, with a yield strength of 275 MPa.</p>
+          </div>
+<div class="gallery cad reveal">
+  <figure style="--r:1.42"><img src="../images/andromeda/chassis-top.jpg" alt="Chassis with the two weapon uprights" loading="lazy" decoding="async"><figcaption>Chassis with the two weapon uprights</figcaption></figure>
+  <figure style="--r:1.643"><img src="../images/andromeda/chassis-rear.jpg" alt="Chassis from the rear" loading="lazy" decoding="async"><figcaption>Chassis from the rear</figcaption></figure>
+</div>
+        </section>
+        <section class="chapter" id="pocketing">
+          <p class="eyebrow mono reveal">Chapter 03 · Pocketing</p>
+          <h2 class="reveal">Taking material out.</h2>
+          <div class="text reveal">
+            <p>The uprights are ½ in aluminum plates that hold the weapon shaft. The left one reaches down toward the ground to absorb weapon recoil and has a cutout for wiring. The right one carries the weapon motor and the belt tensioner slot.</p>
+          </div>
+          <div class="bom reveal">
+            <div><b>1.33 → 0.90 lb</b><span>Left upright, 32% lighter</span></div>
+            <div><b>1.30 → 1.07 lb</b><span>Right upright, 18% lighter</span></div>
+            <div><b>0.66 lb</b><span>Saved across both uprights</span></div>
+          </div>
+          <p class="gallery-label mono reveal">Left upright, before and after</p>
+<div class="gallery cad reveal">
+  <figure style="--r:1.28"><img src="../images/andromeda/left-upright-solid.jpg" alt="Left upright without pocketing" loading="lazy" decoding="async"><figcaption>Left upright without pocketing</figcaption></figure>
+  <figure style="--r:1.275"><img src="../images/andromeda/left-upright-pocketed.jpg" alt="Left upright with pocketing" loading="lazy" decoding="async"><figcaption>Left upright with pocketing</figcaption></figure>
+</div>
+          <p class="gallery-label mono reveal">Right upright, before and after</p>
+<div class="gallery cad reveal">
+  <figure style="--r:1.324"><img src="../images/andromeda/right-upright-solid.jpg" alt="Right upright without pocketing" loading="lazy" decoding="async"><figcaption>Right upright without pocketing</figcaption></figure>
+  <figure style="--r:1.318"><img src="../images/andromeda/right-upright-pocketed.jpg" alt="Right upright with pocketing" loading="lazy" decoding="async"><figcaption>Right upright with pocketing</figcaption></figure>
+</div>
+        </section>
+        <section class="chapter" id="static">
+          <p class="eyebrow mono reveal">Chapter 04 · Static FEA</p>
+          <h2 class="reveal">Checking the pockets under load.</h2>
+          <div class="split">
+            <div class="text reveal">
+              <p>The first check put a 1,000 N distributed load on each part and compared the peak von Mises stress before and after pocketing.</p>
+              <p>Pocketing roughly doubled the peak stress on the left upright and raised it about 2.5 times on the front rails, because the load now flows through thinner webs. On the right upright, the pockets rerouted the load and the peak actually dropped slightly.</p>
+              <p>Even in the worst case, the pocketed parts stay under 7% of yield, a factor of safety above 14. Under this load, the weight savings came at no real risk.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
+              <div><b>9.76 → 18.7 MPa</b><span>Left upright, peak stress before and after pocketing</span></div>
+              <div><b>10.6 → 10.0 MPa</b><span>Right upright</span></div>
+              <div><b>3.29 → 8.36 MPa</b><span>Front rails</span></div>
+              <div><b>275 MPa</b><span>Yield strength, 6061-T6</span></div>
+            </div>
+          </div>
+          <p class="gallery-label mono reveal">Left upright</p>
+<div class="gallery cad reveal">
+  <figure style="--r:1.704"><img src="../images/andromeda/left-fea-solid.jpg" alt="Left upright without pocketing" loading="lazy" decoding="async"><figcaption>Left upright without pocketing</figcaption></figure>
+  <figure style="--r:1.719"><img src="../images/andromeda/left-fea-pocketed.jpg" alt="Left upright with pocketing" loading="lazy" decoding="async"><figcaption>Left upright with pocketing</figcaption></figure>
+</div>
+          <p class="gallery-label mono reveal">Right upright</p>
+<div class="gallery cad reveal">
+  <figure style="--r:1.688"><img src="../images/andromeda/right-fea-solid.jpg" alt="Right upright without pocketing" loading="lazy" decoding="async"><figcaption>Right upright without pocketing</figcaption></figure>
+  <figure style="--r:1.72"><img src="../images/andromeda/right-fea-pocketed.jpg" alt="Right upright with pocketing" loading="lazy" decoding="async"><figcaption>Right upright with pocketing</figcaption></figure>
+</div>
+          <p class="gallery-label mono reveal">Front rails</p>
+<div class="gallery cad reveal">
+  <figure style="--r:1.945"><img src="../images/andromeda/front-rail-fea-solid.jpg" alt="Front rail without pocketing" loading="lazy" decoding="async"><figcaption>Front rail without pocketing</figcaption></figure>
+  <figure style="--r:1.988"><img src="../images/andromeda/front-rail-fea-pocketed.jpg" alt="Front rail with pocketing" loading="lazy" decoding="async"><figcaption>Front rail with pocketing</figcaption></figure>
+</div>
+        </section>
+        <section class="chapter" id="impact">
+          <p class="eyebrow mono reveal">Chapter 05 · Impact</p>
+          <h2 class="reveal">What happens when the blade hits.</h2>
+          <div class="split">
+            <div class="text reveal">
+              <p>The real test is a hit. I applied a 13,100 N force from the weapon shaft to the pocketed uprights. At the baseline loading direction, peak stress came out at 126 MPa and 142 MPa. That's a factor of safety of 2.19 and 1.93 against yield, but both fell short of the team's target, which shows up as negative margins of safety.</p>
+              <p>A hit can come from any direction, so I also swept the direction of the force from 0° to 90°. The stress changes a lot with angle. The worst cases reached 385 MPa on the left upright at 90° and 408 MPa on the right at 0°, above the 275 MPa yield of the aluminum.</p>
+              <p>At the design review, the team's next steps for the uprights were feet that reach toward the ground to help support the chassis, and a small plate between the two uprights to keep them from failing against horizontal hits.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
+              <div><b>13,100 N</b><span>Impact load from the weapon shaft</span></div>
+              <div><b>2.19 and 1.93</b><span>Factor of safety at the baseline angle</span></div>
+              <div><b>−0.37 and −0.45</b><span>Margin of safety against the team target</span></div>
+              <div><b>408 MPa</b><span>Worst case peak stress across the angle sweep</span></div>
+            </div>
+          </div>
+          <p class="gallery-label mono reveal">Impact simulations</p>
+<div class="gallery cad reveal">
+  <figure style="--r:1.453"><img src="../images/andromeda/left-impact-a.jpg" alt="Left upright under impact" loading="lazy" decoding="async"><figcaption>Left upright under impact</figcaption></figure>
+  <figure style="--r:1.424"><img src="../images/andromeda/left-impact-b.jpg" alt="Left upright under impact, second case" loading="lazy" decoding="async"><figcaption>Left upright under impact, second case</figcaption></figure>
+  <figure style="--r:1.881"><img src="../images/andromeda/right-impact-a.jpg" alt="Right upright under impact" loading="lazy" decoding="async"><figcaption>Right upright under impact</figcaption></figure>
+  <figure style="--r:1.693"><img src="../images/andromeda/right-impact-b.jpg" alt="Right upright under impact, second case" loading="lazy" decoding="async"><figcaption>Right upright under impact, second case</figcaption></figure>
+</div>
+          <p class="gallery-label mono reveal">Peak stress vs. load angle</p>
+<div class="gallery cad reveal">
+  <figure style="--r:1.604"><img src="../images/andromeda/left-impact-angle.png" alt="Left upright, peak stress vs. load angle" loading="lazy" decoding="async"><figcaption>Left upright, peak stress vs. load angle</figcaption></figure>
+  <figure style="--r:1.614"><img src="../images/andromeda/right-impact-angle.png" alt="Right upright, peak stress vs. load angle" loading="lazy" decoding="async"><figcaption>Right upright, peak stress vs. load angle</figcaption></figure>
+</div>
+        </section>
+
+      </div>
+    </div>
+
+    <a class="next" href="dr-pepper-can.html">
+      <div><p class="mono">Next project</p><h3>Automated Dr. Pepper Can</h3></div>
+      <span class="circle" aria-hidden="true">→</span>
+    </a>
+  </div>
+</main>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="mono" style="color:var(--on-dark-2)">Contact</p>
+    <h2 class="reveal">Say hello</h2>
+    <p class="lede reveal">Questions about a project, internships, or anything else? I'd love to hear from you.</p>
+    <div class="links reveal">
+      <a class="btn" href="mailto:anthony.madrigal@usc.edu">anthony.madrigal@usc.edu <span class="arrow">→</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/madrigalanthony" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot mono">
+      <span>© <span id="yr">2026</span> Anthony Madrigal</span>
+      <a href="#top" style="text-decoration:none">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="../js/main.js"></script>
+</body>
+</html>

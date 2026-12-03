@@ -89,6 +89,14 @@ PROJECTS = [
          tags=['Arduino', 'Bluetooth', 'MIT App Inventor', 'Prototyping']),
 ]
 
+# Team projects. Each one says what the team built and what my part was.
+GROUP = [
+    dict(slug='andromeda', title='Andromeda', short='30 lb Combat Robot',
+         cover='images/andromeda/iso-forks.jpg', team='USC ARC', role='FEA and pocketing analysis',
+         blurb='A 30 pound vertical spinner combat robot for USC\'s Advanced Robotic Combat team. I ran the FEA on its weapon uprights and front rails to find out how much material pocketing could safely remove.',
+         tags=['SolidWorks Simulation', 'FEA', 'Lightweighting', 'Team project']),
+]
+
 # ---------------------------------------------------------------------------
 # Home page
 # ---------------------------------------------------------------------------
@@ -106,6 +114,19 @@ def build_home():
           <div class="chip-list">{chips}</div>
         </div>
         <div class="thumb"><img src="{pr['cover']}" alt="{E(pr['title'])}" loading="lazy"></div>
+      </a>''')
+    group_rows = []
+    for i, pr in enumerate(GROUP, start=1):
+        chips = ''.join(f'<span class="chip">{E(t)}</span>' for t in pr['tags'])
+        group_rows.append(f'''      <a class="project-row reveal" href="projects/{pr['slug']}.html">
+        <span class="num mono">0{i}</span>
+        <div>
+          <p class="role mono">{E(pr['team'])} · My role · {E(pr['role'])}</p>
+          <h3>{E(pr['title'])}</h3>
+          <p>{E(pr['blurb'])}</p>
+          <div class="chip-list">{chips}</div>
+        </div>
+        <div class="thumb cad"><img src="{pr['cover']}" alt="{E(pr['title'])}" loading="lazy"></div>
       </a>''')
     # (logo file, name, website). Logos with a website open it in a new tab.
     logos = [('deepshard', 'Deepshard Inc.', 'https://x.com/itsalltruffles'),
@@ -183,6 +204,16 @@ def build_home():
     </div>
   </section>
 
+  <section class="section" id="group" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Group projects</h2>
+        <span class="mono">Team builds · my role in each</span>
+      </div>
+{chr(10).join(group_rows)}
+    </div>
+  </section>
+
   <section class="band" aria-label="Workbench">
     <img src="images/home/workbench.jpg" alt="" loading="lazy">
     <div class="wrap"><blockquote class="reveal">Years in a makerspace taught me that the fastest way to learn something is to build it.</blockquote></div>
@@ -206,9 +237,12 @@ def build_home():
 # ---------------------------------------------------------------------------
 # Project page template
 # ---------------------------------------------------------------------------
-def build_project(pr, hero_img, lede, stats, chapters, finale, nxt):
+def build_project(pr, hero_img, lede, stats, chapters, finale, nxt, team=None, hero_cad=False):
     p = '../'
     rail = '\n'.join(f'        <li><a href="#{c["id"]}"><small>{i:02d}</small>{E(c["nav"])}</a></li>' for i, c in enumerate(chapters, 1))
+    team_html = ''
+    if team:
+        team_html = '\n        <div class="team reveal">' + ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in team) + '</div>'
     stat_html = ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in stats)
     body = '\n'.join(c['html'] for c in chapters)
     fin = ''
@@ -228,12 +262,12 @@ def build_project(pr, hero_img, lede, stats, chapters, finale, nxt):
   <section class="p-hero">
     <div class="wrap">
       <div>
-        <p class="crumbs mono reveal"><a href="{p}index.html#projects">← All projects</a></p>
+        <p class="crumbs mono reveal"><a href="{p}index.html#{'group' if team else 'projects'}">← All projects</a></p>
         <h1 class="reveal">{E(pr['title'])}</h1>
         <p class="lede reveal">{lede}</p>
-        <div class="stats reveal">{stat_html}</div>
+        <div class="stats reveal">{stat_html}</div>{team_html}
       </div>
-      <div class="media reveal"><img src="{p}{hero_img}" alt="{E(pr['title'])}"></div>
+      <div class="media reveal{' cad' if hero_cad else ''}"><img src="{p}{hero_img}" alt="{E(pr['title'])}"></div>
     </div>
     <a class="story-cue" href="#{chapters[0]['id']}"><span>Scroll to read the full story</span><span class="chev" aria-hidden="true">↓</span></a>
   </section>
@@ -505,7 +539,85 @@ tur_chapters = [
 build_project(PROJECTS[2], 'images/turret/turret.jpg',
     'A Bluetooth Nerf turret controlled from a phone app. Designed in cardboard, wired on an Arduino, and programmed from scratch.',
     [('7/10', 'difficulty'), ('9/10', 'fun'), ('BT', 'phone control')], tur_chapters,
-    None, PROJECTS[0])
+    None, GROUP[0])
+
+# --- Andromeda (USC ARC, group project) -------------------------------------
+A = 'images/andromeda/'
+and_chapters = [
+    chapter('robot', 'The robot', 'Chapter 01 · The robot', 'A 30 pound vertical spinner.', f'''          <div class="split">
+            <div class="text reveal">
+              <p>Andromeda is a 30 pound combat robot designed by USC's Advanced Robotic Combat team (ARC). It's a vertical spinner. A single tooth AR500 blade, 10.25 in across, spins up in under two and a half seconds to a tip speed of 243 mph and stores more than 5 kJ of energy.</p>
+              <p>When that blade lands a hit, a lot of the energy comes straight back into the robot, through the weapon shaft and into the parts that hold it.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr 1fr">
+              <div><b>243 mph</b><span>Blade tip speed</span></div>
+              <div><b>5.56 kJ</b><span>Stored blade energy</span></div>
+              <div><b>2.44 s</b><span>Weapon spin up</span></div>
+              <div><b>15.6 mph</b><span>Top drive speed</span></div>
+              <div><b>28.2 lb</b><span>With forks (29.6 lb with plow)</span></div>
+              <div><b>2 × 6S</b><span>Battery packs</span></div>
+            </div>
+          </div>
+{gallery([(A+'iso-forks.jpg', 'Andromeda with forks'), (A+'iso-plow.jpg', 'Andromeda with the front plow'), (A+'side-forks.jpg', 'Side view with forks'), (A+'side-plow.jpg', 'Side view with plow')], P, 'cad')}'''),
+    chapter('role', 'My role', 'Chapter 02 · My role', 'Every gram counts.', f'''          <div class="text reveal">
+            <p>With a hard 30 pound limit, every bit of weight saved can go into armor or the weapon instead. Pocketing, cutting away material a part doesn't need, is one of the main ways to find it. But every pocket also removes material that might be carrying load.</p>
+            <p>My part of the project was finding that balance. I ran FEA on the chassis parts that take the weapon's hits, the left and right weapon uprights and the front rails, with and without pocketing. The goal was to see how much material could come out and whether the parts would still survive. The chassis is 6061-T6 aluminum, with a yield strength of 275 MPa.</p>
+          </div>
+{gallery([(A+'chassis-top.jpg', 'Chassis with the two weapon uprights'), (A+'chassis-rear.jpg', 'Chassis from the rear')], P, 'cad')}'''),
+    chapter('pocketing', 'Pocketing', 'Chapter 03 · Pocketing', 'Taking material out.', f'''          <div class="text reveal">
+            <p>The uprights are ½ in aluminum plates that hold the weapon shaft. The left one reaches down toward the ground to absorb weapon recoil and has a cutout for wiring. The right one carries the weapon motor and the belt tensioner slot.</p>
+          </div>
+          <div class="bom reveal">
+            <div><b>1.33 → 0.90 lb</b><span>Left upright, 32% lighter</span></div>
+            <div><b>1.30 → 1.07 lb</b><span>Right upright, 18% lighter</span></div>
+            <div><b>0.66 lb</b><span>Saved across both uprights</span></div>
+          </div>
+          <p class="gallery-label mono reveal">Left upright, before and after</p>
+{gallery([(A+'left-upright-solid.jpg', 'Left upright without pocketing'), (A+'left-upright-pocketed.jpg', 'Left upright with pocketing')], P, 'cad')}
+          <p class="gallery-label mono reveal">Right upright, before and after</p>
+{gallery([(A+'right-upright-solid.jpg', 'Right upright without pocketing'), (A+'right-upright-pocketed.jpg', 'Right upright with pocketing')], P, 'cad')}'''),
+    chapter('static', 'Static FEA', 'Chapter 04 · Static FEA', 'Checking the pockets under load.', f'''          <div class="split">
+            <div class="text reveal">
+              <p>The first check put a 1,000 N distributed load on each part and compared the peak von Mises stress before and after pocketing.</p>
+              <p>Pocketing roughly doubled the peak stress on the left upright and raised it about 2.5 times on the front rails, because the load now flows through thinner webs. On the right upright, the pockets rerouted the load and the peak actually dropped slightly.</p>
+              <p>Even in the worst case, the pocketed parts stay under 7% of yield, a factor of safety above 14. Under this load, the weight savings came at no real risk.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
+              <div><b>9.76 → 18.7 MPa</b><span>Left upright, peak stress before and after pocketing</span></div>
+              <div><b>10.6 → 10.0 MPa</b><span>Right upright</span></div>
+              <div><b>3.29 → 8.36 MPa</b><span>Front rails</span></div>
+              <div><b>275 MPa</b><span>Yield strength, 6061-T6</span></div>
+            </div>
+          </div>
+          <p class="gallery-label mono reveal">Left upright</p>
+{gallery([(A+'left-fea-solid.jpg', 'Left upright without pocketing'), (A+'left-fea-pocketed.jpg', 'Left upright with pocketing')], P, 'cad')}
+          <p class="gallery-label mono reveal">Right upright</p>
+{gallery([(A+'right-fea-solid.jpg', 'Right upright without pocketing'), (A+'right-fea-pocketed.jpg', 'Right upright with pocketing')], P, 'cad')}
+          <p class="gallery-label mono reveal">Front rails</p>
+{gallery([(A+'front-rail-fea-solid.jpg', 'Front rail without pocketing'), (A+'front-rail-fea-pocketed.jpg', 'Front rail with pocketing')], P, 'cad')}'''),
+    chapter('impact', 'Impact', 'Chapter 05 · Impact', 'What happens when the blade hits.', f'''          <div class="split">
+            <div class="text reveal">
+              <p>The real test is a hit. I applied a 13,100 N force from the weapon shaft to the pocketed uprights. At the baseline loading direction, peak stress came out at 126 MPa and 142 MPa. That's a factor of safety of 2.19 and 1.93 against yield, but both fell short of the team's target, which shows up as negative margins of safety.</p>
+              <p>A hit can come from any direction, so I also swept the direction of the force from 0° to 90°. The stress changes a lot with angle. The worst cases reached 385 MPa on the left upright at 90° and 408 MPa on the right at 0°, above the 275 MPa yield of the aluminum.</p>
+              <p>At the design review, the team's next steps for the uprights were feet that reach toward the ground to help support the chassis, and a small plate between the two uprights to keep them from failing against horizontal hits.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
+              <div><b>13,100 N</b><span>Impact load from the weapon shaft</span></div>
+              <div><b>2.19 and 1.93</b><span>Factor of safety at the baseline angle</span></div>
+              <div><b>−0.37 and −0.45</b><span>Margin of safety against the team target</span></div>
+              <div><b>408 MPa</b><span>Worst case peak stress across the angle sweep</span></div>
+            </div>
+          </div>
+          <p class="gallery-label mono reveal">Impact simulations</p>
+{gallery([(A+'left-impact-a.jpg', 'Left upright under impact'), (A+'left-impact-b.jpg', 'Left upright under impact, second case'), (A+'right-impact-a.jpg', 'Right upright under impact'), (A+'right-impact-b.jpg', 'Right upright under impact, second case')], P, 'cad')}
+          <p class="gallery-label mono reveal">Peak stress vs. load angle</p>
+{gallery([(A+'left-impact-angle.png', 'Left upright, peak stress vs. load angle'), (A+'right-impact-angle.png', 'Right upright, peak stress vs. load angle')], P, 'cad')}'''),
+]
+build_project(GROUP[0], A + 'iso-forks.jpg',
+    'A 30 pound vertical spinner combat robot built by USC\'s Advanced Robotic Combat team. My part was the FEA that decided how much of the chassis could be pocketed away.',
+    [('0.66 lb', 'cut from the weapon uprights'), ('13.1 kN', 'impact load simulated'), ('243 mph', 'weapon tip speed')], and_chapters,
+    None, PROJECTS[0],
+    team=[('USC ARC', 'Team'), ('FEA and pocketing', 'My role'), ('Nov 2026', 'Critical design review')], hero_cad=True)
 
 build_home()
 print('built')

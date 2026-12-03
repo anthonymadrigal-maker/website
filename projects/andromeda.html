@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andromeda | Anthony Madrigal</title>
-<meta name="description" content="A 30 pound vertical spinner combat robot for USC&#x27;s Advanced Robotic Combat team. I ran the FEA on its weapon uprights and front rails to find out how much material pocketing could safely remove.">
+<meta name="description" content="A 30 pound vertical spinner combat robot for USC&#x27;s Advanced Robotic Combat team. I designed the pocketing on its weapon uprights and front rails and set up the FEA studies that tested how much material could safely come out.">
 <meta property="og:title" content="Andromeda | Anthony Madrigal">
-<meta property="og:description" content="A 30 pound vertical spinner combat robot for USC&#x27;s Advanced Robotic Combat team. I ran the FEA on its weapon uprights and front rails to find out how much material pocketing could safely remove.">
+<meta property="og:description" content="A 30 pound vertical spinner combat robot for USC&#x27;s Advanced Robotic Combat team. I designed the pocketing on its weapon uprights and front rails and set up the FEA studies that tested how much material could safely come out.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316140f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='%23f4f1ea'%3EAM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,9 +32,9 @@
       <div>
         <p class="crumbs mono reveal"><a href="../index.html#group">← All projects</a></p>
         <h1 class="reveal">Andromeda</h1>
-        <p class="lede reveal">A 30 pound vertical spinner combat robot built by USC's Advanced Robotic Combat team. My part was the FEA that decided how much of the chassis could be pocketed away.</p>
+        <p class="lede reveal">A 30 pound vertical spinner combat robot built by USC's Advanced Robotic Combat team. I designed the chassis pocketing and led the FEA that decided how much material could safely come out.</p>
         <div class="stats reveal"><div><b>0.66 lb</b><span>cut from the weapon uprights</span></div><div><b>13.1 kN</b><span>impact load simulated</span></div><div><b>243 mph</b><span>weapon tip speed</span></div></div>
-        <div class="team reveal"><div><b>USC ARC</b><span>Team</span></div><div><b>FEA and pocketing</b><span>My role</span></div><div><b>Nov 2026</b><span>Critical design review</span></div></div>
+        <div class="team reveal"><div><b>USC ARC</b><span>Team</span></div><div><b>Pocketing and FEA lead</b><span>My role</span></div><div><b>Nov 2026</b><span>Critical design review</span></div></div>
       </div>
       <div class="media reveal cad"><img src="../images/andromeda/iso-forks.jpg" alt="Andromeda"></div>
     </div>
@@ -83,7 +83,8 @@
           <h2 class="reveal">Every gram counts.</h2>
           <div class="text reveal">
             <p>With a hard 30 pound limit, every bit of weight saved can go into armor or the weapon instead. Pocketing, cutting away material a part doesn't need, is one of the main ways to find it. But every pocket also removes material that might be carrying load.</p>
-            <p>My part of the project was finding that balance. I ran FEA on the chassis parts that take the weapon's hits, the left and right weapon uprights and the front rails, with and without pocketing. The goal was to see how much material could come out and whether the parts would still survive. The chassis is 6061-T6 aluminum, with a yield strength of 275 MPa.</p>
+            <p>My part of the project was finding that balance on the chassis parts that take the weapon's hits, the left and right weapon uprights and the front rails. I designed the pocket geometry, deciding where material came out and how much. Then I set up the FEA studies to test it, choosing the fixtures, the load cases and the angle sweep.</p>
+            <p>I work on a Mac, which can't run SolidWorks Simulation, so teammates ran the studies on their machines while I guided them through the setup, meshing and troubleshooting. I then read the stress plots, worked out the factors of safety and flagged where the design fell short. The chassis is 6061-T6 aluminum, with a yield strength of 275 MPa.</p>
           </div>
 <div class="gallery cad reveal">
   <figure style="--r:1.42"><img src="../images/andromeda/chassis-top.jpg" alt="Chassis with the two weapon uprights" loading="lazy" decoding="async"><figcaption>Chassis with the two weapon uprights</figcaption></figure>
@@ -149,8 +150,8 @@
           <h2 class="reveal">What happens when the blade hits.</h2>
           <div class="split">
             <div class="text reveal">
-              <p>The real test is a hit. I applied a 13,100 N force from the weapon shaft to the pocketed uprights. At the baseline loading direction, peak stress came out at 126 MPa and 142 MPa. That's a factor of safety of 2.19 and 1.93 against yield, but both fell short of the team's target, which shows up as negative margins of safety.</p>
-              <p>A hit can come from any direction, so I also swept the direction of the force from 0° to 90°. The stress changes a lot with angle. The worst cases reached 385 MPa on the left upright at 90° and 408 MPa on the right at 0°, above the 275 MPa yield of the aluminum.</p>
+              <p>The real test is a hit. The impact study applies a 13,100 N force from the weapon shaft to the pocketed uprights. At the baseline loading direction, peak stress came out at 126 MPa and 142 MPa. That's a factor of safety of 2.19 and 1.93 against yield, but I flagged that both fell short of the team's target, which shows up as negative margins of safety.</p>
+              <p>A hit can come from any direction, so I added a sweep of the force direction from 0° to 90°. The stress changes a lot with angle. The worst cases reached 385 MPa on the left upright at 90° and 408 MPa on the right at 0°, above the 275 MPa yield of the aluminum.</p>
               <p>At the design review, the team's next steps for the uprights were feet that reach toward the ground to help support the chassis, and a small plate between the two uprights to keep them from failing against horizontal hits.</p>
             </div>
             <div class="bom reveal" style="margin:0;grid-template-columns:1fr">

@@ -92,8 +92,8 @@ PROJECTS = [
 # Team projects. Each one says what the team built and what my part was.
 GROUP = [
     dict(slug='andromeda', title='Andromeda', short='30 lb Combat Robot',
-         cover='images/andromeda/iso-forks.jpg', team='USC ARC', role='FEA and pocketing analysis',
-         blurb='A 30 pound vertical spinner combat robot for USC\'s Advanced Robotic Combat team. I ran the FEA on its weapon uprights and front rails to find out how much material pocketing could safely remove.',
+         cover='images/andromeda/iso-forks.jpg', team='USC ARC', role='Pocketing design and FEA lead',
+         blurb='A 30 pound vertical spinner combat robot for USC\'s Advanced Robotic Combat team. I designed the pocketing on its weapon uprights and front rails and set up the FEA studies that tested how much material could safely come out.',
          tags=['SolidWorks Simulation', 'FEA', 'Lightweighting', 'Team project']),
 ]
 
@@ -561,7 +561,8 @@ and_chapters = [
 {gallery([(A+'iso-forks.jpg', 'Andromeda with forks'), (A+'iso-plow.jpg', 'Andromeda with the front plow'), (A+'side-forks.jpg', 'Side view with forks'), (A+'side-plow.jpg', 'Side view with plow')], P, 'cad')}'''),
     chapter('role', 'My role', 'Chapter 02 · My role', 'Every gram counts.', f'''          <div class="text reveal">
             <p>With a hard 30 pound limit, every bit of weight saved can go into armor or the weapon instead. Pocketing, cutting away material a part doesn't need, is one of the main ways to find it. But every pocket also removes material that might be carrying load.</p>
-            <p>My part of the project was finding that balance. I ran FEA on the chassis parts that take the weapon's hits, the left and right weapon uprights and the front rails, with and without pocketing. The goal was to see how much material could come out and whether the parts would still survive. The chassis is 6061-T6 aluminum, with a yield strength of 275 MPa.</p>
+            <p>My part of the project was finding that balance on the chassis parts that take the weapon's hits, the left and right weapon uprights and the front rails. I designed the pocket geometry, deciding where material came out and how much. Then I set up the FEA studies to test it, choosing the fixtures, the load cases and the angle sweep.</p>
+            <p>I work on a Mac, which can't run SolidWorks Simulation, so teammates ran the studies on their machines while I guided them through the setup, meshing and troubleshooting. I then read the stress plots, worked out the factors of safety and flagged where the design fell short. The chassis is 6061-T6 aluminum, with a yield strength of 275 MPa.</p>
           </div>
 {gallery([(A+'chassis-top.jpg', 'Chassis with the two weapon uprights'), (A+'chassis-rear.jpg', 'Chassis from the rear')], P, 'cad')}'''),
     chapter('pocketing', 'Pocketing', 'Chapter 03 · Pocketing', 'Taking material out.', f'''          <div class="text reveal">
@@ -597,8 +598,8 @@ and_chapters = [
 {gallery([(A+'front-rail-fea-solid.jpg', 'Front rail without pocketing'), (A+'front-rail-fea-pocketed.jpg', 'Front rail with pocketing')], P, 'cad')}'''),
     chapter('impact', 'Impact', 'Chapter 05 · Impact', 'What happens when the blade hits.', f'''          <div class="split">
             <div class="text reveal">
-              <p>The real test is a hit. I applied a 13,100 N force from the weapon shaft to the pocketed uprights. At the baseline loading direction, peak stress came out at 126 MPa and 142 MPa. That's a factor of safety of 2.19 and 1.93 against yield, but both fell short of the team's target, which shows up as negative margins of safety.</p>
-              <p>A hit can come from any direction, so I also swept the direction of the force from 0° to 90°. The stress changes a lot with angle. The worst cases reached 385 MPa on the left upright at 90° and 408 MPa on the right at 0°, above the 275 MPa yield of the aluminum.</p>
+              <p>The real test is a hit. The impact study applies a 13,100 N force from the weapon shaft to the pocketed uprights. At the baseline loading direction, peak stress came out at 126 MPa and 142 MPa. That's a factor of safety of 2.19 and 1.93 against yield, but I flagged that both fell short of the team's target, which shows up as negative margins of safety.</p>
+              <p>A hit can come from any direction, so I added a sweep of the force direction from 0° to 90°. The stress changes a lot with angle. The worst cases reached 385 MPa on the left upright at 90° and 408 MPa on the right at 0°, above the 275 MPa yield of the aluminum.</p>
               <p>At the design review, the team's next steps for the uprights were feet that reach toward the ground to help support the chassis, and a small plate between the two uprights to keep them from failing against horizontal hits.</p>
             </div>
             <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
@@ -614,10 +615,10 @@ and_chapters = [
 {gallery([(A+'left-impact-angle.png', 'Left upright, peak stress vs. load angle'), (A+'right-impact-angle.png', 'Right upright, peak stress vs. load angle')], P, 'cad')}'''),
 ]
 build_project(GROUP[0], A + 'iso-forks.jpg',
-    'A 30 pound vertical spinner combat robot built by USC\'s Advanced Robotic Combat team. My part was the FEA that decided how much of the chassis could be pocketed away.',
+    'A 30 pound vertical spinner combat robot built by USC\'s Advanced Robotic Combat team. I designed the chassis pocketing and led the FEA that decided how much material could safely come out.',
     [('0.66 lb', 'cut from the weapon uprights'), ('13.1 kN', 'impact load simulated'), ('243 mph', 'weapon tip speed')], and_chapters,
     None, PROJECTS[0],
-    team=[('USC ARC', 'Team'), ('FEA and pocketing', 'My role'), ('Nov 2026', 'Critical design review')], hero_cad=True)
+    team=[('USC ARC', 'Team'), ('Pocketing and FEA lead', 'My role'), ('Nov 2026', 'Critical design review')], hero_cad=True)
 
 build_home()
 print('built')

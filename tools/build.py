@@ -618,7 +618,7 @@ build_project(GROUP[0], A + 'iso-forks.jpg',
     'A 30 pound vertical spinner combat robot built by USC\'s Advanced Robotic Combat team. I designed the chassis pocketing and led the FEA that decided how much material could safely come out.',
     [('0.66 lb', 'cut from the weapon uprights'), ('13.1 kN', 'impact load simulated'), ('243 mph', 'weapon tip speed')], and_chapters,
     None, PROJECTS[0],
-    team=[('USC ARC', 'Team'), ('Pocketing and FEA lead', 'My role'), ('Nov 2026', 'Critical design review')], hero_cad=True)
+    team=[('USC ARC', 'Team'), ('Pocketing and FEA lead', 'My role')], hero_cad=True)
 
 build_home()
 print('built')

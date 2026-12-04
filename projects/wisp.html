@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisp | Anthony Madrigal</title>
+<meta name="description" content="A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the sizing math behind weight, power, motors and flight time.">
+<meta property="og:title" content="Wisp | Anthony Madrigal">
+<meta property="og:description" content="A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the sizing math behind weight, power, motors and flight time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316140f'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='%23f4f1ea'%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="top" class="project">
+<div class="read-progress" aria-hidden="true"></div>
+<header class="site-header on-dark">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Anthony Madrigal</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="p-hero">
+    <div class="wrap">
+      <div>
+        <p class="crumbs mono reveal"><a href="../index.html#group">← All projects</a></p>
+        <h1 class="reveal">Wisp</h1>
+        <p class="lede reveal">A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the math that sized it to fly.</p>
+        <div class="stats reveal"><div><b>107 g</b><span>per drone, measured</span></div><div><b>8</b><span>engineers on the team</span></div><div><b>3</b><span>drones flew on show night</span></div></div>
+        <div class="team reveal"><div><b>Terra Labs</b><span>Team</span></div><div><b>Mechanical design</b><span>My role</span></div><div><b>Under 1</b><span>semester, idea to show</span></div></div>
+      </div>
+      <div class="media reveal cad"><img src="../images/wisp/cad-side.jpg" alt="Wisp"></div>
+    </div>
+    <a class="story-cue" href="#picture"><span>Scroll to read the full story</span><span class="chev" aria-hidden="true">↓</span></a>
+  </section>
+
+  <div class="wrap">
+    <div class="story">
+      <aside class="rail" aria-label="Chapters">
+        <ol>
+          <span class="progress" aria-hidden="true"></span>
+        <li><a href="#picture"><small>01</small>The bigger picture</a></li>
+        <li><a href="#design"><small>02</small>Designing it</a></li>
+        <li><a href="#numbers"><small>03</small>The numbers</a></li>
+        <li><a href="#build"><small>04</small>Building the fleet</a></li>
+        <li><a href="#show"><small>05</small>Show night</a></li>
+        </ol>
+      </aside>
+      <div>
+        <section class="chapter" id="picture">
+          <p class="eyebrow mono reveal">Chapter 01 · The bigger picture</p>
+          <h2 class="reveal">Drones as part of a world.</h2>
+          <div class="split">
+            <div class="text reveal">
+              <p>Wisp is a swarm of small autonomous indoor drones built for light shows. They weren't a standalone demo. They were one piece of a full interactive experience that Terra Labs built from scratch, with a sculpted tree, projections, stage lighting and a room people could walk through.</p>
+              <p>A team of 8 engineers took Wisp from idea to show night in less than a semester. Flying a swarm indoors, close to a crowd, shaped almost every decision. The drones had to be small, light, safe to be near and able to hold a light up long enough to matter.</p>
+            </div>
+<div class="gallery  single reveal">
+  <figure style="--r:0.563"><img src="../images/wisp/scenery.jpg" alt="Building the experience the drones flew in" loading="lazy" decoding="async"><figcaption>Building the experience the drones flew in</figcaption></figure>
+</div>
+          </div>
+        </section>
+        <section class="chapter" id="design">
+          <p class="eyebrow mono reveal">Chapter 02 · Designing a tiny drone</p>
+          <h2 class="reveal">Change one thing, change everything.</h2>
+          <div class="text reveal">
+            <p>I led the mechanical design. On a drone this small, nothing can be decided on its own. A slightly heavier frame needs more thrust, more thrust needs bigger motors or propellers, those draw more current, more current needs a bigger battery, and a bigger battery adds weight again. Every choice pushes on every other one.</p>
+            <p>My job was to find a set of choices that closed that loop. That meant the frame and the protective cage, where the electronics sit, which motors and propellers to use, what to print the parts in and how to make them so a whole fleet could be built quickly and repaired between flights.</p>
+          </div>
+<div class="gallery cad single reveal">
+  <figure style="--r:1.925"><img src="../images/wisp/cad-side.jpg" alt="The Wisp assembly, side view" loading="lazy" decoding="async"><figcaption>The Wisp assembly, side view</figcaption></figure>
+</div>
+          <p class="gallery-label mono reveal">From parts to frame</p>
+<div class="gallery  reveal">
+  <figure style="--r:0.75"><img src="../images/wisp/boards.jpg" alt="Flight controller boards" loading="lazy" decoding="async"><figcaption>Flight controller boards</figcaption></figure>
+  <figure style="--r:1.333"><img src="../images/wisp/early-frame.jpg" alt="An early printed frame" loading="lazy" decoding="async"><figcaption>An early printed frame</figcaption></figure>
+  <figure style="--r:0.751"><img src="../images/wisp/caged-drone.jpg" alt="Wired into its cage" loading="lazy" decoding="async"><figcaption>Wired into its cage</figcaption></figure>
+  <figure style="--r:1.776"><img src="../images/wisp/frame-closeup.jpg" alt="The final lattice frame" loading="lazy" decoding="async"><figcaption>The final lattice frame</figcaption></figure>
+</div>
+        </section>
+        <section class="chapter" id="numbers">
+          <p class="eyebrow mono reveal">Chapter 03 · The numbers</p>
+          <h2 class="reveal">Sizing it to fly.</h2>
+          <div class="split">
+            <div class="text reveal">
+              <p>To choose motors, propellers and batteries, I built the calculations that tie them together. Everything starts with weight. I tracked the mass of every component, then matched it against the thrust each motor and propeller pair could make.</p>
+              <p>The thrust to weight ratio tells you whether the drone can hover with enough margin to maneuver. The battery's capacity and the current the motors draw at hover give the projected flight time. Each candidate setup was checked against both before anything was ordered.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
+              <div><b>T/W = 4 × T_motor ÷ m·g</b><span>Thrust to weight ratio</span></div>
+              <div><b>t ≈ 0.8 × C ÷ I_hover</b><span>Projected flight time, using 80% of battery capacity</span></div>
+              <div><b>107 g</b><span>Measured weight of a built Wisp</span></div>
+              <div><b>1103, 11,000 KV</b><span>BetaFPV brushless motors</span></div>
+            </div>
+          </div>
+<div class="gallery  reveal">
+  <figure style="--r:0.563"><img src="../images/wisp/weigh-in.jpg" alt="Weighing a finished drone, 107 g" loading="lazy" decoding="async"><figcaption>Weighing a finished drone, 107 g</figcaption></figure>
+  <figure style="--r:0.563"><img src="../images/wisp/motor-closeup.jpg" alt="BetaFPV 1103 motors inside the cage" loading="lazy" decoding="async"><figcaption>BetaFPV 1103 motors inside the cage</figcaption></figure>
+</div>
+        </section>
+        <section class="chapter" id="build">
+          <p class="eyebrow mono reveal">Chapter 04 · Building the fleet</p>
+          <h2 class="reveal">One drone, then many.</h2>
+          <div class="text reveal">
+            <p>A swarm means building the same drone many times. The frames were designed to stack, which made them easy to store, carry and work on, and every battery had to be charged and ready before each test.</p>
+          </div>
+<div class="gallery  reveal">
+  <figure style="--r:1.776"><img src="../images/wisp/team-bench.jpg" alt="Building at the bench" loading="lazy" decoding="async"><figcaption>Building at the bench</figcaption></figure>
+  <figure style="--r:0.563"><img src="../images/wisp/fleet-stacks.jpg" alt="The fleet, stacked" loading="lazy" decoding="async"><figcaption>The fleet, stacked</figcaption></figure>
+  <figure style="--r:0.563"><img src="../images/wisp/charging.jpg" alt="Charging the batteries" loading="lazy" decoding="async"><figcaption>Charging the batteries</figcaption></figure>
+  <figure style="--r:1.554"><img src="../images/wisp/software.jpg" alt="Tracking the drones in software" loading="lazy" decoding="async"><figcaption>Tracking the drones in software</figcaption></figure>
+</div>
+          <p class="gallery-label mono reveal">Flight tests</p>
+<div class="gallery  reveal">
+  <figure style="--r:0.75"><img src="../images/wisp/hover-test.jpg" alt="A hover test" loading="lazy" decoding="async"><figcaption>A hover test</figcaption></figure>
+  <figure style="--r:0.75"><img src="../images/wisp/night-flight.jpg" alt="Testing the lights in the dark" loading="lazy" decoding="async"><figcaption>Testing the lights in the dark</figcaption></figure>
+</div>
+        </section>
+        <section class="chapter" id="show">
+          <p class="eyebrow mono reveal">Chapter 05 · Show night</p>
+          <h2 class="reveal">Three drones in the air.</h2>
+          <div class="text reveal">
+            <p>On show night, three Wisp drones flew as part of the experience. Getting from a single test hover to a working swarm in front of a crowd in under a semester was the goal, and the parts of the fleet that didn't make it into the air showed us exactly where the next version needs to improve.</p>
+          </div>
+          <div class="video reveal">
+            <video controls playsinline preload="none" poster="../images/wisp/show-poster.jpg">
+              <source src="../video/wisp-show.mp4" type="video/mp4">
+            </video>
+          </div>
+<div class="gallery  reveal">
+  <figure style="--r:0.563"><img src="../images/wisp/show-night.jpg" alt="With a Wisp on show night" loading="lazy" decoding="async"><figcaption>With a Wisp on show night</figcaption></figure>
+  <figure style="--r:1.5"><img src="../images/wisp/team.jpg" alt="The Wisp team" loading="lazy" decoding="async"><figcaption>The Wisp team</figcaption></figure>
+  <figure style="--r:1.776"><img src="../images/wisp/poster.jpg" alt="The Wisp board at the showcase" loading="lazy" decoding="async"><figcaption>The Wisp board at the showcase</figcaption></figure>
+</div>
+        </section>
+
+      </div>
+    </div>
+
+    <a class="next" href="dr-pepper-can.html">
+      <div><p class="mono">Next project</p><h3>Automated Dr. Pepper Can</h3></div>
+      <span class="circle" aria-hidden="true">→</span>
+    </a>
+  </div>
+</main>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="mono" style="color:var(--on-dark-2)">Contact</p>
+    <h2 class="reveal">Say hello</h2>
+    <p class="lede reveal">Questions about a project, internships, or anything else? I'd love to hear from you.</p>
+    <div class="links reveal">
+      <a class="btn" href="mailto:anthony.madrigal@usc.edu">anthony.madrigal@usc.edu <span class="arrow">→</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/madrigalanthony" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot mono">
+      <span>© <span id="yr">2026</span> Anthony Madrigal</span>
+      <a href="#top" style="text-decoration:none">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="../js/main.js"></script>
+</body>
+</html>

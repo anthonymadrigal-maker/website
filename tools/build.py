@@ -95,6 +95,10 @@ GROUP = [
          cover='images/andromeda/iso-forks.jpg', team='USC ARC', role='Pocketing design and FEA lead',
          blurb='A 30 pound vertical spinner combat robot for USC\'s Advanced Robotic Combat team. I designed the pocketing on its weapon uprights and front rails and set up the FEA studies that tested how much material could safely come out.',
          tags=['SolidWorks Simulation', 'FEA', 'Lightweighting', 'Team project']),
+    dict(slug='wisp', title='Wisp', short='Indoor Drone Swarm',
+         cover='images/wisp/cad-side.jpg', team='Terra Labs', role='Mechanical design and system sizing',
+         blurb='A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the sizing math behind weight, power, motors and flight time.',
+         tags=['Mechanical design', 'Thrust to weight', 'Drones', 'Team project']),
 ]
 
 # ---------------------------------------------------------------------------
@@ -617,8 +621,60 @@ and_chapters = [
 build_project(GROUP[0], A + 'iso-forks.jpg',
     'A 30 pound vertical spinner combat robot built by USC\'s Advanced Robotic Combat team. I designed the chassis pocketing and led the FEA that decided how much material could safely come out.',
     [('0.66 lb', 'cut from the weapon uprights'), ('13.1 kN', 'impact load simulated'), ('243 mph', 'weapon tip speed')], and_chapters,
-    None, PROJECTS[0],
+    None, GROUP[1],
     team=[('USC ARC', 'Team'), ('Pocketing and FEA lead', 'My role')], hero_cad=True)
+
+# --- Wisp (Terra Labs, group project) ---------------------------------------
+Wi = 'images/wisp/'
+wisp_chapters = [
+    chapter('picture', 'The bigger picture', 'Chapter 01 · The bigger picture', 'Drones as part of a world.', f'''          <div class="split">
+            <div class="text reveal">
+              <p>Wisp is a swarm of small autonomous indoor drones built for light shows. They weren't a standalone demo. They were one piece of a full interactive experience that Terra Labs built from scratch, with a sculpted tree, projections, stage lighting and a room people could walk through.</p>
+              <p>A team of 8 engineers took Wisp from idea to show night in less than a semester. Flying a swarm indoors, close to a crowd, shaped almost every decision. The drones had to be small, light, safe to be near and able to hold a light up long enough to matter.</p>
+            </div>
+{gallery([(Wi+'scenery.jpg', 'Building the experience the drones flew in')], P)}
+          </div>'''),
+    chapter('design', 'Designing it', 'Chapter 02 · Designing a tiny drone', 'Change one thing, change everything.', f'''          <div class="text reveal">
+            <p>I led the mechanical design. On a drone this small, nothing can be decided on its own. A slightly heavier frame needs more thrust, more thrust needs bigger motors or propellers, those draw more current, more current needs a bigger battery, and a bigger battery adds weight again. Every choice pushes on every other one.</p>
+            <p>My job was to find a set of choices that closed that loop. That meant the frame and the protective cage, where the electronics sit, which motors and propellers to use, what to print the parts in and how to make them so a whole fleet could be built quickly and repaired between flights.</p>
+          </div>
+{gallery([(Wi+'cad-side.jpg', 'The Wisp assembly, side view')], P, 'cad')}
+          <p class="gallery-label mono reveal">From parts to frame</p>
+{gallery([(Wi+'boards.jpg', 'Flight controller boards'), (Wi+'early-frame.jpg', 'An early printed frame'), (Wi+'caged-drone.jpg', 'Wired into its cage'), (Wi+'frame-closeup.jpg', 'The final lattice frame')], P)}'''),
+    chapter('numbers', 'The numbers', 'Chapter 03 · The numbers', 'Sizing it to fly.', f'''          <div class="split">
+            <div class="text reveal">
+              <p>To choose motors, propellers and batteries, I built the calculations that tie them together. Everything starts with weight. I tracked the mass of every component, then matched it against the thrust each motor and propeller pair could make.</p>
+              <p>The thrust to weight ratio tells you whether the drone can hover with enough margin to maneuver. The battery's capacity and the current the motors draw at hover give the projected flight time. Each candidate setup was checked against both before anything was ordered.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
+              <div><b>T/W = 4 × T_motor ÷ m·g</b><span>Thrust to weight ratio</span></div>
+              <div><b>t ≈ 0.8 × C ÷ I_hover</b><span>Projected flight time, using 80% of battery capacity</span></div>
+              <div><b>107 g</b><span>Measured weight of a built Wisp</span></div>
+              <div><b>1103, 11,000 KV</b><span>BetaFPV brushless motors</span></div>
+            </div>
+          </div>
+{gallery([(Wi+'weigh-in.jpg', 'Weighing a finished drone, 107 g'), (Wi+'motor-closeup.jpg', 'BetaFPV 1103 motors inside the cage')], P)}'''),
+    chapter('build', 'Building the fleet', 'Chapter 04 · Building the fleet', 'One drone, then many.', f'''          <div class="text reveal">
+            <p>A swarm means building the same drone many times. The frames were designed to stack, which made them easy to store, carry and work on, and every battery had to be charged and ready before each test.</p>
+          </div>
+{gallery([(Wi+'team-bench.jpg', 'Building at the bench'), (Wi+'fleet-stacks.jpg', 'The fleet, stacked'), (Wi+'charging.jpg', 'Charging the batteries'), (Wi+'software.jpg', 'Tracking the drones in software')], P)}
+          <p class="gallery-label mono reveal">Flight tests</p>
+{gallery([(Wi+'hover-test.jpg', 'A hover test'), (Wi+'night-flight.jpg', 'Testing the lights in the dark')], P)}'''),
+    chapter('show', 'Show night', 'Chapter 05 · Show night', 'Three drones in the air.', f'''          <div class="text reveal">
+            <p>On show night, three Wisp drones flew as part of the experience. Getting from a single test hover to a working swarm in front of a crowd in under a semester was the goal, and the parts of the fleet that didn't make it into the air showed us exactly where the next version needs to improve.</p>
+          </div>
+          <div class="video reveal">
+            <video controls playsinline preload="none" poster="{P}images/wisp/show-poster.jpg">
+              <source src="{P}video/wisp-show.mp4" type="video/mp4">
+            </video>
+          </div>
+{gallery([(Wi+'show-night.jpg', 'With a Wisp on show night'), (Wi+'team.jpg', 'The Wisp team'), (Wi+'poster.jpg', 'The Wisp board at the showcase')], P)}'''),
+]
+build_project(GROUP[1], Wi + 'cad-side.jpg',
+    'A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the math that sized it to fly.',
+    [('107 g', 'per drone, measured'), ('8', 'engineers on the team'), ('3', 'drones flew on show night')], wisp_chapters,
+    None, PROJECTS[0],
+    team=[('Terra Labs', 'Team'), ('Mechanical design', 'My role'), ('Under 1', 'semester, idea to show')], hero_cad=True)
 
 build_home()
 print('built')

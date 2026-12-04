@@ -631,7 +631,7 @@ wisp_chapters = [
             <div class="text reveal">
               <p>Wisp is a swarm of small autonomous indoor drones built for light shows. They weren't a standalone demo. They were one piece of a full interactive experience that Terra Labs built from scratch, with a sculpted tree, projections, stage lighting and a room people could walk through.</p>
               <p>In the concept art for the experience, the glowing lights drifting through the canopy of the tree are the Wisp drones. Our job was to turn those floating lights into real hardware.</p>
-              <p>A team of 8 engineers took Wisp from idea to show night in less than a semester. Flying a swarm indoors, close to a crowd, shaped almost every decision. The drones had to be small, light, safe to be near and able to hold a light up long enough to matter.</p>
+              <p>A team of 9 engineers took Wisp from idea to show night in less than a semester. Flying a swarm indoors, close to a crowd, shaped almost every decision. The drones had to be small, light, safe to be near and able to hold a light up long enough to matter.</p>
             </div>
 {gallery([(Wi+'scenery.jpg', 'Building the experience the drones flew in')], P)}
           </div>
@@ -689,14 +689,14 @@ wisp_chapters = [
             <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
               <div><b>T/W = 4 × T_motor ÷ m·g</b><span>Thrust to weight ratio</span></div>
               <div><b>t ≈ 0.8 × C ÷ I_hover</b><span>Projected flight time, using 80% of the 850 mAh capacity (680 mAh usable)</span></div>
-              <div><b>107 g</b><span>Measured weight of a built Wisp</span></div>
+              <div><b>103 g</b><span>Measured weight of a built Wisp</span></div>
               <div><b>1103, 11,000 KV</b><span>BetaFPV brushless motors</span></div>
               <div><b>2S, 850 mAh</b><span>Battery, 7.4 V nominal, about 6.3 Wh</span></div>
               <div><b>2 in, 4 blade</b><span>Propellers, chosen for low noise over peak efficiency</span></div>
               <div><b>About 8 min</b><span>Final flight time</span></div>
             </div>
           </div>
-{gallery([(Wi+'weigh-in.jpg', 'Weighing a finished drone, 107 g'), (Wi+'motor-closeup.jpg', 'BetaFPV 1103 motors inside the cage')], P)}'''),
+{gallery([(Wi+'weigh-in.jpg', 'Weighing a finished drone, 103 g'), (Wi+'motor-closeup.jpg', 'BetaFPV 1103 motors inside the cage')], P)}'''),
     chapter('build', 'Building the fleet', 'Chapter 05 · Building the fleet', 'One drone, then many.', f'''          <div class="text reveal">
             <p>A swarm means building the same drone many times. The frames were designed to stack, which made them easy to store, carry and work on, and every battery had to be charged and ready before each test.</p>
           </div>
@@ -715,9 +715,9 @@ wisp_chapters = [
 ]
 build_project(GROUP[1], Wi + 'weigh-in.jpg',
     'A swarm of small autonomous indoor drones, positioned by UWB, built to light up an interactive experience. I led the mechanical design and the math that sized it to fly.',
-    [('107 g', 'per drone, measured'), ('8 min', 'flight time'), ('3', 'drones flew on show night')], wisp_chapters,
+    [('103 g', 'per drone, measured'), ('8 min', 'flight time'), ('3', 'drones flew on show night')], wisp_chapters,
     None, PROJECTS[0],
-    team=[('Terra Labs', 'Team'), ('Mechanical design', 'My role'), ('8 engineers', 'Under one semester')])
+    team=[('Terra Labs', 'Team'), ('Mechanical design', 'My role'), ('9 engineers', 'Under one semester')])
 
 build_home()
 print('built')

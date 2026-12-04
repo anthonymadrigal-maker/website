@@ -645,6 +645,7 @@ wisp_chapters = [
             <div class="text reveal">
               <p>To choose motors, propellers and batteries, I built the calculations that tie them together. Everything starts with weight. I tracked the mass of every component, then matched it against the thrust each motor and propeller pair could make.</p>
               <p>The thrust to weight ratio tells you whether the drone can hover with enough margin to maneuver. The battery's capacity and the current the motors draw at hover give the projected flight time. Each candidate setup was checked against both before anything was ordered.</p>
+              <p>The propellers were a deliberate tradeoff. These drones fly a few feet from an audience, so I chose 2 inch, 4 blade propellers. More, shorter blades spin quieter than fewer long ones, at the cost of some efficiency. The final setup still reached a flight time of about 8 minutes on a 2S 850 mAh battery.</p>
             </div>
             <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
               <div><b>T/W = 4 × T_motor ÷ m·g</b><span>Thrust to weight ratio</span></div>
@@ -652,6 +653,8 @@ wisp_chapters = [
               <div><b>107 g</b><span>Measured weight of a built Wisp</span></div>
               <div><b>1103, 11,000 KV</b><span>BetaFPV brushless motors</span></div>
               <div><b>2S, 850 mAh</b><span>Battery, 7.4 V nominal, about 6.3 Wh</span></div>
+              <div><b>2 in, 4 blade</b><span>Propellers, chosen for low noise over peak efficiency</span></div>
+              <div><b>About 8 min</b><span>Final flight time</span></div>
             </div>
           </div>
 {gallery([(Wi+'weigh-in.jpg', 'Weighing a finished drone, 107 g'), (Wi+'motor-closeup.jpg', 'BetaFPV 1103 motors inside the cage')], P)}'''),
@@ -673,9 +676,9 @@ wisp_chapters = [
 ]
 build_project(GROUP[1], Wi + 'cad-side.jpg',
     'A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the math that sized it to fly.',
-    [('107 g', 'per drone, measured'), ('8', 'engineers on the team'), ('3', 'drones flew on show night')], wisp_chapters,
+    [('107 g', 'per drone, measured'), ('8 min', 'flight time'), ('3', 'drones flew on show night')], wisp_chapters,
     None, PROJECTS[0],
-    team=[('Terra Labs', 'Team'), ('Mechanical design', 'My role'), ('Under 1', 'semester, idea to show')], hero_cad=True)
+    team=[('Terra Labs', 'Team'), ('Mechanical design', 'My role'), ('8 engineers', 'Under one semester')], hero_cad=True)
 
 build_home()
 print('built')

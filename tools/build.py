@@ -689,7 +689,8 @@ wisp_chapters = [
           </div>
           <p class="gallery-label mono reveal">The first prototype</p>
           <div class="text reveal" style="margin-top:1.25rem">
-            <p>The first Wisp was an open frame with no cage, built to prove the drone could fly and carry the daughter board before anything else. Flying it showed what the final design needed. It had to be safe to fly near people, which led to the full protective cage, and it had to be easy to build many times over, which shaped the stackable frame.</p>
+            <p>The first Wisp was a smaller open frame, built to prove the drone could fly and carry the daughter board before anything else. What changed the design most was the battery. Moving to the final battery meant a different pack shape, and the frame had to be rebuilt around it.</p>
+            <p>That one decision rippled through the rest of the layout. The battery's geometry set where it could sit, which moved the UWB antenna and the daughter board, and that changed how long the wires between components needed to be. The final, larger frame was designed around those constraints, a clear example of how one change on a drone this small reshapes everything else.</p>
           </div>
 {gallery([(Wi+'proto-cad.jpg', 'The first prototype in CAD'), (Wi+'proto-in-hand.jpg', 'The first prototype, small enough to hold in one hand'), (Wi+'proto-top.jpg', 'Top view with 4 blade propellers')], P)}
 {gallery([(Wi+'proto-hover.jpg', 'The prototype hovering'), (Wi+'proto-lamp-hover.jpg', 'Holding a steady hover'), (Wi+'proto-room-test.jpg', 'Flight testing with the team')], P)}

@@ -648,9 +648,10 @@ wisp_chapters = [
             </div>
             <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
               <div><b>T/W = 4 × T_motor ÷ m·g</b><span>Thrust to weight ratio</span></div>
-              <div><b>t ≈ 0.8 × C ÷ I_hover</b><span>Projected flight time, using 80% of battery capacity</span></div>
+              <div><b>t ≈ 0.8 × C ÷ I_hover</b><span>Projected flight time, using 80% of the 850 mAh capacity (680 mAh usable)</span></div>
               <div><b>107 g</b><span>Measured weight of a built Wisp</span></div>
               <div><b>1103, 11,000 KV</b><span>BetaFPV brushless motors</span></div>
+              <div><b>2S, 850 mAh</b><span>Battery, 7.4 V nominal, about 6.3 Wh</span></div>
             </div>
           </div>
 {gallery([(Wi+'weigh-in.jpg', 'Weighing a finished drone, 107 g'), (Wi+'motor-closeup.jpg', 'BetaFPV 1103 motors inside the cage')], P)}'''),

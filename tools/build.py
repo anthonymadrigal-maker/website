@@ -678,6 +678,10 @@ wisp_chapters = [
             <p>A swarm means building the same drone many times. The frames were designed to stack, which made them easy to store, carry and work on, and every battery had to be charged and ready before each test.</p>
           </div>
 {gallery([(Wi+'team-bench.jpg', 'Building at the bench'), (Wi+'fleet-stacks.jpg', 'The fleet, stacked'), (Wi+'charging.jpg', 'Charging the batteries'), (Wi+'software.jpg', 'Tracking the drones in software')], P)}
+          <p class="gallery-label mono reveal">Knowing where they are</p>
+          <div class="text reveal" style="margin-top:1.25rem">
+            <p>GPS doesn't work indoors, so the swarm uses ultra wideband (UWB) radio for positioning. Fixed UWB anchors are mounted at known points around the room, and each drone measures its distance to them. With enough anchors, those distances pin down the drone's position in three dimensions through trilateration. That position is what lets the drones fly their paths on their own instead of being piloted by hand.</p>
+          </div>
           <p class="gallery-label mono reveal">Flight tests</p>
 {gallery([(Wi+'hover-test.jpg', 'A hover test'), (Wi+'night-flight.jpg', 'Testing the lights in the dark')], P)}'''),
     chapter('show', 'Show night', 'Chapter 05 · Show night', 'Three drones in the air.', f'''          <div class="text reveal">
@@ -691,7 +695,7 @@ wisp_chapters = [
 {gallery([(Wi+'show-night.jpg', 'With a Wisp on show night'), (Wi+'team.jpg', 'The Wisp team'), (Wi+'poster.jpg', 'The Wisp board at the showcase')], P)}'''),
 ]
 build_project(GROUP[1], Wi + 'weigh-in.jpg',
-    'A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the math that sized it to fly.',
+    'A swarm of small autonomous indoor drones, positioned by UWB, built to light up an interactive experience. I led the mechanical design and the math that sized it to fly.',
     [('107 g', 'per drone, measured'), ('8 min', 'flight time'), ('3', 'drones flew on show night')], wisp_chapters,
     None, PROJECTS[0],
     team=[('Terra Labs', 'Team'), ('Mechanical design', 'My role'), ('8 engineers', 'Under one semester')])

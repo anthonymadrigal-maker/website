@@ -630,10 +630,13 @@ wisp_chapters = [
     chapter('picture', 'The bigger picture', 'Chapter 01 · The bigger picture', 'Drones as part of a world.', f'''          <div class="split">
             <div class="text reveal">
               <p>Wisp is a swarm of small autonomous indoor drones built for light shows. They weren't a standalone demo. They were one piece of a full interactive experience that Terra Labs built from scratch, with a sculpted tree, projections, stage lighting and a room people could walk through.</p>
+              <p>In the concept art for the experience, the glowing lights drifting through the canopy of the tree are the Wisp drones. Our job was to turn those floating lights into real hardware.</p>
               <p>A team of 8 engineers took Wisp from idea to show night in less than a semester. Flying a swarm indoors, close to a crowd, shaped almost every decision. The drones had to be small, light, safe to be near and able to hold a light up long enough to matter.</p>
             </div>
 {gallery([(Wi+'scenery.jpg', 'Building the experience the drones flew in')], P)}
-          </div>'''),
+          </div>
+          <p class="gallery-label mono reveal">The vision</p>
+{gallery([(Wi+'concept-art.jpg', 'Concept art for the experience. The glowing lights in the tree are the Wisp drones.')], P)}'''),
     chapter('how', 'How it works', 'Chapter 02 · How Wisp works', 'The whole system, start to finish.', f'''          <div class="split">
             <ol class="steps reveal">
               <li><div><b>Positioning</b>GPS doesn't work indoors, so the room is ringed with fixed ultra wideband (UWB) anchors at known points. Each drone measures its distance to the anchors and works out its position in three dimensions by trilateration.</div></li>

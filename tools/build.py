@@ -96,7 +96,7 @@ GROUP = [
          blurb='A 30 pound vertical spinner combat robot for USC\'s Advanced Robotic Combat team. I designed the pocketing on its weapon uprights and front rails and set up the FEA studies that tested how much material could safely come out.',
          tags=['SolidWorks Simulation', 'FEA', 'Lightweighting', 'Team project']),
     dict(slug='wisp', title='Wisp', short='Indoor Drone Swarm',
-         cover='images/wisp/frame-closeup.jpg', cover_photo=True, team='Terra Labs', role='Mechanical design and system sizing',
+         cover='images/wisp/drone-thumb.jpg', cover_photo=True, team='Terra Labs', role='Mechanical design and system sizing',
          blurb='A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the sizing math behind weight, power, motors and flight time.',
          tags=['Mechanical design', 'Thrust to weight', 'Drones', 'Team project']),
 ]

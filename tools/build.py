@@ -642,7 +642,7 @@ wisp_chapters = [
               <li><div><b>Positioning</b>GPS doesn't work indoors, so the room is ringed with fixed ultra wideband (UWB) anchors at known points. Each drone measures its distance to the anchors and works out its position in three dimensions by trilateration.</div></li>
               <li><div><b>The show</b>The light show is planned as paths through the room with light cues along the way. Because every drone knows where it is, it can fly its part of the show on its own instead of being piloted by hand.</div></li>
               <li><div><b>Flight</b>Each drone carries a flight controller that keeps it stable and steers it toward its next point, driving four brushless motors.</div></li>
-              <li><div><b>Light</b>A custom Wisp daughter board, designed by the team, adds the LED lighting that turns the swarm into a display.</div></li>
+              <li><div><b>The daughter board</b>The off the shelf flight controllers can't do UWB, so the team designed a custom Wisp daughter board that carries the UWB radio and drives the LED lighting. The same board also works as a fixed anchor. It just has to be configured as an anchor instead of as a drone.</div></li>
               <li><div><b>The airframe</b>Everything rides on a small, caged, 3D printed frame that keeps the propellers away from people and keeps the drone light enough to fly for about 8 minutes on one battery.</div></li>
             </ol>
             <div class="reveal">
@@ -679,7 +679,7 @@ wisp_chapters = [
             <p>The frame and cage are printed in PPA-CF, a carbon fiber reinforced polyphthalamide. It's a high temperature engineering filament that prints at around 300 °C, and it is far stiffer than everyday plastics for its weight while holding its shape near warm motors and electronics. Stiffness matters on a drone this light, because a frame that flexes makes the flight controller fight vibration.</p>
           </div>
           <p class="gallery-label mono reveal">From parts to frame</p>
-{gallery([(Wi+'boards.jpg', 'Flight controller boards'), (Wi+'early-frame.jpg', 'An early printed frame'), (Wi+'frame-closeup.jpg', 'The final lattice frame')], P)}'''),
+{gallery([(Wi+'boards.jpg', 'Wisp daughter boards, each with UWB and LED control'), (Wi+'early-frame.jpg', 'An early printed frame'), (Wi+'frame-closeup.jpg', 'The final lattice frame')], P)}'''),
     chapter('numbers', 'The numbers', 'Chapter 04 · The numbers', 'Sizing it to fly.', f'''          <div class="split">
             <div class="text reveal">
               <p>To choose motors, propellers and batteries, I built the calculations that tie them together. Everything starts with weight. I tracked the mass of every component, then matched it against the thrust each motor and propeller pair could make.</p>

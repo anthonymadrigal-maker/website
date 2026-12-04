@@ -642,7 +642,7 @@ wisp_chapters = [
               <li><div><b>Positioning</b>GPS doesn't work indoors, so the room is ringed with fixed ultra wideband (UWB) anchors at known points. Each drone measures its distance to the anchors and works out its position in three dimensions by trilateration.</div></li>
               <li><div><b>The show</b>The light show is planned as paths through the room with light cues along the way. Because every drone knows where it is, it can fly its part of the show on its own instead of being piloted by hand.</div></li>
               <li><div><b>Flight</b>Each drone carries a flight controller that keeps it stable and steers it toward its next point, driving four brushless motors.</div></li>
-              <li><div><b>The daughter board</b>The off the shelf flight controllers can't do UWB, so the team designed a custom Wisp daughter board that carries the UWB radio and drives the LED lighting. The same board also works as a fixed anchor. It just has to be configured as an anchor instead of as a drone.</div></li>
+              <li><div><b>The daughter board</b>The flight controllers we used don't have UWB built in, so the team designed a custom Wisp daughter board that carries the UWB radio and drives the LED lighting. The same board also works as a fixed anchor. It just has to be configured as an anchor instead of as a drone.</div></li>
               <li><div><b>The airframe</b>Everything rides on a small, caged, 3D printed frame that keeps the propellers away from people and keeps the drone light enough to fly for about 8 minutes on one battery.</div></li>
             </ol>
             <div class="reveal">

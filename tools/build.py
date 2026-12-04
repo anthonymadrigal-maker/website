@@ -656,7 +656,16 @@ wisp_chapters = [
               <p class="text" style="margin-top:1.25rem;font-size:1rem">The rest of the team handled the positioning system, flight software, electronics and show programming. The chapters below follow my side of the build.</p>
             </div>
           </div>
-{gallery([(Wi+'software.jpg', 'The drones tracked in software'), (Wi+'caged-drone.jpg', 'A finished Wisp in its cage')], P)}'''),
+          <p class="gallery-label mono reveal">The daughter board and anchors</p>
+{gallery([(Wi+'daughter-board-pcb.jpg', 'The Wisp daughter board design'), (Wi+'anchor-stand.jpg', 'A daughter board set up as an anchor'), (Wi+'boards-and-proto.jpg', 'Daughter boards next to a prototype drone')], P)}
+          <p class="gallery-label mono reveal">Testing the positioning</p>
+{gallery([(Wi+'uwb-visualizer.jpg', 'The Wisp UWB visualizer tracking a position in 3D')], P)}
+          <div class="video reveal" style="max-width:26rem;aspect-ratio:9/16;margin-left:auto;margin-right:auto">
+            <video controls playsinline preload="none" poster="{P}images/wisp/uwb-test-poster.jpg">
+              <source src="{P}video/wisp-uwb-test.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="mono reveal" style="text-align:center;color:var(--ink-3);margin-top:.75rem">A UWB ranging test. The visualizer follows the tag as it moves around the room.</p>'''),
     chapter('design', 'Designing it', 'Chapter 03 · Designing a tiny drone', 'Change one thing, change everything.', f'''          <div class="text reveal">
             <p>On a drone this small, nothing can be decided on its own. A slightly heavier frame needs more thrust, more thrust needs bigger motors or propellers, those draw more current, more current needs a bigger battery, and a bigger battery adds weight again. Every choice pushes on every other one.</p>
             <p>My job was to find a set of choices that closed that loop. That meant the frame and the protective cage, where the electronics sit, which motors and propellers to use, what to print the parts in and how to make them so a whole fleet could be built quickly and repaired between flights.</p>
@@ -678,6 +687,12 @@ wisp_chapters = [
           <div class="text reveal" style="margin-top:1.25rem">
             <p>The frame and cage are printed in PPA-CF, a carbon fiber reinforced polyphthalamide. It's a high temperature engineering filament that prints at around 300 °C, and it is far stiffer than everyday plastics for its weight while holding its shape near warm motors and electronics. Stiffness matters on a drone this light, because a frame that flexes makes the flight controller fight vibration.</p>
           </div>
+          <p class="gallery-label mono reveal">The first prototype</p>
+          <div class="text reveal" style="margin-top:1.25rem">
+            <p>The first Wisp was an open frame with no cage, built to prove the drone could fly and carry the daughter board before anything else. Flying it showed what the final design needed. It had to be safe to fly near people, which led to the full protective cage, and it had to be easy to build many times over, which shaped the stackable frame.</p>
+          </div>
+{gallery([(Wi+'proto-cad.jpg', 'The first prototype in CAD'), (Wi+'proto-in-hand.jpg', 'The first prototype, small enough to hold in one hand'), (Wi+'proto-top.jpg', 'Top view with 4 blade propellers')], P)}
+{gallery([(Wi+'proto-hover.jpg', 'The prototype hovering'), (Wi+'proto-lamp-hover.jpg', 'Holding a steady hover'), (Wi+'proto-room-test.jpg', 'Flight testing with the team')], P)}
           <p class="gallery-label mono reveal">From parts to frame</p>
 {gallery([(Wi+'boards.jpg', 'Wisp daughter boards, each with UWB and LED control'), (Wi+'early-frame.jpg', 'An early printed frame'), (Wi+'frame-closeup.jpg', 'The final lattice frame')], P)}'''),
     chapter('numbers', 'The numbers', 'Chapter 04 · The numbers', 'Sizing it to fly.', f'''          <div class="split">

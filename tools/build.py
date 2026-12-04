@@ -634,8 +634,28 @@ wisp_chapters = [
             </div>
 {gallery([(Wi+'scenery.jpg', 'Building the experience the drones flew in')], P)}
           </div>'''),
-    chapter('design', 'Designing it', 'Chapter 02 · Designing a tiny drone', 'Change one thing, change everything.', f'''          <div class="text reveal">
-            <p>I led the mechanical design. On a drone this small, nothing can be decided on its own. A slightly heavier frame needs more thrust, more thrust needs bigger motors or propellers, those draw more current, more current needs a bigger battery, and a bigger battery adds weight again. Every choice pushes on every other one.</p>
+    chapter('how', 'How it works', 'Chapter 02 · How Wisp works', 'The whole system, start to finish.', f'''          <div class="split">
+            <ol class="steps reveal">
+              <li><div><b>Positioning</b>GPS doesn't work indoors, so the room is ringed with fixed ultra wideband (UWB) anchors at known points. Each drone measures its distance to the anchors and works out its position in three dimensions by trilateration.</div></li>
+              <li><div><b>The show</b>The light show is planned as paths through the room with light cues along the way. Because every drone knows where it is, it can fly its part of the show on its own instead of being piloted by hand.</div></li>
+              <li><div><b>Flight</b>Each drone carries a flight controller that keeps it stable and steers it toward its next point, driving four brushless motors.</div></li>
+              <li><div><b>Light</b>A custom Wisp daughter board, designed by the team, adds the LED lighting that turns the swarm into a display.</div></li>
+              <li><div><b>The airframe</b>Everything rides on a small, caged, 3D printed frame that keeps the propellers away from people and keeps the drone light enough to fly for about 8 minutes on one battery.</div></li>
+            </ol>
+            <div class="reveal">
+              <p class="mono" style="color:var(--accent);margin:0 0 1rem">My part</p>
+              <div class="bom" style="margin:0;grid-template-columns:1fr">
+                <div><b>Mechanical design</b><span>The frame, protective cage, motor mounts and where every component sits</span></div>
+                <div><b>System sizing</b><span>Weight budget, power draw, thrust to weight and projected flight time</span></div>
+                <div><b>Motors and propellers</b><span>Choosing the motor, propeller and battery combination, including the quiet 4 blade propellers</span></div>
+                <div><b>Materials and manufacturing</b><span>Choosing PPA-CF and designing parts that a fleet could be printed and repaired from</span></div>
+              </div>
+              <p class="text" style="margin-top:1.25rem;font-size:1rem">The rest of the team handled the positioning system, flight software, electronics and show programming. The chapters below follow my side of the build.</p>
+            </div>
+          </div>
+{gallery([(Wi+'software.jpg', 'The drones tracked in software'), (Wi+'caged-drone.jpg', 'A finished Wisp in its cage')], P)}'''),
+    chapter('design', 'Designing it', 'Chapter 03 · Designing a tiny drone', 'Change one thing, change everything.', f'''          <div class="text reveal">
+            <p>On a drone this small, nothing can be decided on its own. A slightly heavier frame needs more thrust, more thrust needs bigger motors or propellers, those draw more current, more current needs a bigger battery, and a bigger battery adds weight again. Every choice pushes on every other one.</p>
             <p>My job was to find a set of choices that closed that loop. That meant the frame and the protective cage, where the electronics sit, which motors and propellers to use, what to print the parts in and how to make them so a whole fleet could be built quickly and repaired between flights.</p>
           </div>
 {gallery([(Wi+'cad-side.jpg', 'The Wisp assembly, side view, with staggered propellers')], P, 'cad')}
@@ -656,8 +676,8 @@ wisp_chapters = [
             <p>The frame and cage are printed in PPA-CF, a carbon fiber reinforced polyphthalamide. It's a high temperature engineering filament that prints at around 300 °C, and it is far stiffer than everyday plastics for its weight while holding its shape near warm motors and electronics. Stiffness matters on a drone this light, because a frame that flexes makes the flight controller fight vibration.</p>
           </div>
           <p class="gallery-label mono reveal">From parts to frame</p>
-{gallery([(Wi+'boards.jpg', 'Flight controller boards'), (Wi+'early-frame.jpg', 'An early printed frame'), (Wi+'caged-drone.jpg', 'Wired into its cage'), (Wi+'frame-closeup.jpg', 'The final lattice frame')], P)}'''),
-    chapter('numbers', 'The numbers', 'Chapter 03 · The numbers', 'Sizing it to fly.', f'''          <div class="split">
+{gallery([(Wi+'boards.jpg', 'Flight controller boards'), (Wi+'early-frame.jpg', 'An early printed frame'), (Wi+'frame-closeup.jpg', 'The final lattice frame')], P)}'''),
+    chapter('numbers', 'The numbers', 'Chapter 04 · The numbers', 'Sizing it to fly.', f'''          <div class="split">
             <div class="text reveal">
               <p>To choose motors, propellers and batteries, I built the calculations that tie them together. Everything starts with weight. I tracked the mass of every component, then matched it against the thrust each motor and propeller pair could make.</p>
               <p>The thrust to weight ratio tells you whether the drone can hover with enough margin to maneuver. The battery's capacity and the current the motors draw at hover give the projected flight time. Each candidate setup was checked against both before anything was ordered.</p>
@@ -674,17 +694,13 @@ wisp_chapters = [
             </div>
           </div>
 {gallery([(Wi+'weigh-in.jpg', 'Weighing a finished drone, 107 g'), (Wi+'motor-closeup.jpg', 'BetaFPV 1103 motors inside the cage')], P)}'''),
-    chapter('build', 'Building the fleet', 'Chapter 04 · Building the fleet', 'One drone, then many.', f'''          <div class="text reveal">
+    chapter('build', 'Building the fleet', 'Chapter 05 · Building the fleet', 'One drone, then many.', f'''          <div class="text reveal">
             <p>A swarm means building the same drone many times. The frames were designed to stack, which made them easy to store, carry and work on, and every battery had to be charged and ready before each test.</p>
           </div>
-{gallery([(Wi+'team-bench.jpg', 'Building at the bench'), (Wi+'fleet-stacks.jpg', 'The fleet, stacked'), (Wi+'charging.jpg', 'Charging the batteries'), (Wi+'software.jpg', 'Tracking the drones in software')], P)}
-          <p class="gallery-label mono reveal">Knowing where they are</p>
-          <div class="text reveal" style="margin-top:1.25rem">
-            <p>GPS doesn't work indoors, so the swarm uses ultra wideband (UWB) radio for positioning. Fixed UWB anchors are mounted at known points around the room, and each drone measures its distance to them. With enough anchors, those distances pin down the drone's position in three dimensions through trilateration. That position is what lets the drones fly their paths on their own instead of being piloted by hand.</p>
-          </div>
+{gallery([(Wi+'team-bench.jpg', 'Building at the bench'), (Wi+'fleet-stacks.jpg', 'The fleet, stacked'), (Wi+'charging.jpg', 'Charging the batteries')], P)}
           <p class="gallery-label mono reveal">Flight tests</p>
 {gallery([(Wi+'hover-test.jpg', 'A hover test'), (Wi+'night-flight.jpg', 'Testing the lights in the dark')], P)}'''),
-    chapter('show', 'Show night', 'Chapter 05 · Show night', 'Three drones in the air.', f'''          <div class="text reveal">
+    chapter('show', 'Show night', 'Chapter 06 · Show night', 'Three drones in the air.', f'''          <div class="text reveal">
             <p>On show night, three Wisp drones flew as part of the experience. Getting from a single test hover to a working swarm in front of a crowd in under a semester was the goal, and the parts of the fleet that didn't make it into the air showed us exactly where the next version needs to improve.</p>
           </div>
           <div class="video reveal">

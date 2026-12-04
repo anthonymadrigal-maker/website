@@ -47,10 +47,11 @@
         <ol>
           <span class="progress" aria-hidden="true"></span>
         <li><a href="#picture"><small>01</small>The bigger picture</a></li>
-        <li><a href="#design"><small>02</small>Designing it</a></li>
-        <li><a href="#numbers"><small>03</small>The numbers</a></li>
-        <li><a href="#build"><small>04</small>Building the fleet</a></li>
-        <li><a href="#show"><small>05</small>Show night</a></li>
+        <li><a href="#how"><small>02</small>How it works</a></li>
+        <li><a href="#design"><small>03</small>Designing it</a></li>
+        <li><a href="#numbers"><small>04</small>The numbers</a></li>
+        <li><a href="#build"><small>05</small>Building the fleet</a></li>
+        <li><a href="#show"><small>06</small>Show night</a></li>
         </ol>
       </aside>
       <div>
@@ -67,11 +68,38 @@
 </div>
           </div>
         </section>
+        <section class="chapter" id="how">
+          <p class="eyebrow mono reveal">Chapter 02 · How Wisp works</p>
+          <h2 class="reveal">The whole system, start to finish.</h2>
+          <div class="split">
+            <ol class="steps reveal">
+              <li><div><b>Positioning</b>GPS doesn't work indoors, so the room is ringed with fixed ultra wideband (UWB) anchors at known points. Each drone measures its distance to the anchors and works out its position in three dimensions by trilateration.</div></li>
+              <li><div><b>The show</b>The light show is planned as paths through the room with light cues along the way. Because every drone knows where it is, it can fly its part of the show on its own instead of being piloted by hand.</div></li>
+              <li><div><b>Flight</b>Each drone carries a flight controller that keeps it stable and steers it toward its next point, driving four brushless motors.</div></li>
+              <li><div><b>Light</b>A custom Wisp daughter board, designed by the team, adds the LED lighting that turns the swarm into a display.</div></li>
+              <li><div><b>The airframe</b>Everything rides on a small, caged, 3D printed frame that keeps the propellers away from people and keeps the drone light enough to fly for about 8 minutes on one battery.</div></li>
+            </ol>
+            <div class="reveal">
+              <p class="mono" style="color:var(--accent);margin:0 0 1rem">My part</p>
+              <div class="bom" style="margin:0;grid-template-columns:1fr">
+                <div><b>Mechanical design</b><span>The frame, protective cage, motor mounts and where every component sits</span></div>
+                <div><b>System sizing</b><span>Weight budget, power draw, thrust to weight and projected flight time</span></div>
+                <div><b>Motors and propellers</b><span>Choosing the motor, propeller and battery combination, including the quiet 4 blade propellers</span></div>
+                <div><b>Materials and manufacturing</b><span>Choosing PPA-CF and designing parts that a fleet could be printed and repaired from</span></div>
+              </div>
+              <p class="text" style="margin-top:1.25rem;font-size:1rem">The rest of the team handled the positioning system, flight software, electronics and show programming. The chapters below follow my side of the build.</p>
+            </div>
+          </div>
+<div class="gallery  reveal">
+  <figure style="--r:1.554"><img src="../images/wisp/software.jpg" alt="The drones tracked in software" loading="lazy" decoding="async"><figcaption>The drones tracked in software</figcaption></figure>
+  <figure style="--r:0.751"><img src="../images/wisp/caged-drone.jpg" alt="A finished Wisp in its cage" loading="lazy" decoding="async"><figcaption>A finished Wisp in its cage</figcaption></figure>
+</div>
+        </section>
         <section class="chapter" id="design">
-          <p class="eyebrow mono reveal">Chapter 02 · Designing a tiny drone</p>
+          <p class="eyebrow mono reveal">Chapter 03 · Designing a tiny drone</p>
           <h2 class="reveal">Change one thing, change everything.</h2>
           <div class="text reveal">
-            <p>I led the mechanical design. On a drone this small, nothing can be decided on its own. A slightly heavier frame needs more thrust, more thrust needs bigger motors or propellers, those draw more current, more current needs a bigger battery, and a bigger battery adds weight again. Every choice pushes on every other one.</p>
+            <p>On a drone this small, nothing can be decided on its own. A slightly heavier frame needs more thrust, more thrust needs bigger motors or propellers, those draw more current, more current needs a bigger battery, and a bigger battery adds weight again. Every choice pushes on every other one.</p>
             <p>My job was to find a set of choices that closed that loop. That meant the frame and the protective cage, where the electronics sit, which motors and propellers to use, what to print the parts in and how to make them so a whole fleet could be built quickly and repaired between flights.</p>
           </div>
 <div class="gallery cad single reveal">
@@ -97,12 +125,11 @@
 <div class="gallery  reveal">
   <figure style="--r:0.75"><img src="../images/wisp/boards.jpg" alt="Flight controller boards" loading="lazy" decoding="async"><figcaption>Flight controller boards</figcaption></figure>
   <figure style="--r:1.333"><img src="../images/wisp/early-frame.jpg" alt="An early printed frame" loading="lazy" decoding="async"><figcaption>An early printed frame</figcaption></figure>
-  <figure style="--r:0.751"><img src="../images/wisp/caged-drone.jpg" alt="Wired into its cage" loading="lazy" decoding="async"><figcaption>Wired into its cage</figcaption></figure>
   <figure style="--r:1.776"><img src="../images/wisp/frame-closeup.jpg" alt="The final lattice frame" loading="lazy" decoding="async"><figcaption>The final lattice frame</figcaption></figure>
 </div>
         </section>
         <section class="chapter" id="numbers">
-          <p class="eyebrow mono reveal">Chapter 03 · The numbers</p>
+          <p class="eyebrow mono reveal">Chapter 04 · The numbers</p>
           <h2 class="reveal">Sizing it to fly.</h2>
           <div class="split">
             <div class="text reveal">
@@ -126,7 +153,7 @@
 </div>
         </section>
         <section class="chapter" id="build">
-          <p class="eyebrow mono reveal">Chapter 04 · Building the fleet</p>
+          <p class="eyebrow mono reveal">Chapter 05 · Building the fleet</p>
           <h2 class="reveal">One drone, then many.</h2>
           <div class="text reveal">
             <p>A swarm means building the same drone many times. The frames were designed to stack, which made them easy to store, carry and work on, and every battery had to be charged and ready before each test.</p>
@@ -135,12 +162,7 @@
   <figure style="--r:1.776"><img src="../images/wisp/team-bench.jpg" alt="Building at the bench" loading="lazy" decoding="async"><figcaption>Building at the bench</figcaption></figure>
   <figure style="--r:0.563"><img src="../images/wisp/fleet-stacks.jpg" alt="The fleet, stacked" loading="lazy" decoding="async"><figcaption>The fleet, stacked</figcaption></figure>
   <figure style="--r:0.563"><img src="../images/wisp/charging.jpg" alt="Charging the batteries" loading="lazy" decoding="async"><figcaption>Charging the batteries</figcaption></figure>
-  <figure style="--r:1.554"><img src="../images/wisp/software.jpg" alt="Tracking the drones in software" loading="lazy" decoding="async"><figcaption>Tracking the drones in software</figcaption></figure>
 </div>
-          <p class="gallery-label mono reveal">Knowing where they are</p>
-          <div class="text reveal" style="margin-top:1.25rem">
-            <p>GPS doesn't work indoors, so the swarm uses ultra wideband (UWB) radio for positioning. Fixed UWB anchors are mounted at known points around the room, and each drone measures its distance to them. With enough anchors, those distances pin down the drone's position in three dimensions through trilateration. That position is what lets the drones fly their paths on their own instead of being piloted by hand.</p>
-          </div>
           <p class="gallery-label mono reveal">Flight tests</p>
 <div class="gallery  reveal">
   <figure style="--r:0.75"><img src="../images/wisp/hover-test.jpg" alt="A hover test" loading="lazy" decoding="async"><figcaption>A hover test</figcaption></figure>
@@ -148,7 +170,7 @@
 </div>
         </section>
         <section class="chapter" id="show">
-          <p class="eyebrow mono reveal">Chapter 05 · Show night</p>
+          <p class="eyebrow mono reveal">Chapter 06 · Show night</p>
           <h2 class="reveal">Three drones in the air.</h2>
           <div class="text reveal">
             <p>On show night, three Wisp drones flew as part of the experience. Getting from a single test hover to a working swarm in front of a crowd in under a semester was the goal, and the parts of the fleet that didn't make it into the air showed us exactly where the next version needs to improve.</p>

@@ -96,7 +96,7 @@ GROUP = [
          blurb='A 30 pound vertical spinner combat robot for USC\'s Advanced Robotic Combat team. I designed the pocketing on its weapon uprights and front rails and set up the FEA studies that tested how much material could safely come out.',
          tags=['SolidWorks Simulation', 'FEA', 'Lightweighting', 'Team project']),
     dict(slug='wisp', title='Wisp', short='Indoor Drone Swarm',
-         cover='images/wisp/cad-side.jpg', team='Terra Labs', role='Mechanical design and system sizing',
+         cover='images/wisp/frame-closeup.jpg', cover_photo=True, team='Terra Labs', role='Mechanical design and system sizing',
          blurb='A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the sizing math behind weight, power, motors and flight time.',
          tags=['Mechanical design', 'Thrust to weight', 'Drones', 'Team project']),
 ]
@@ -130,7 +130,7 @@ def build_home():
           <p>{E(pr['blurb'])}</p>
           <div class="chip-list">{chips}</div>
         </div>
-        <div class="thumb cad"><img src="{pr['cover']}" alt="{E(pr['title'])}" loading="lazy"></div>
+        <div class="thumb{'' if pr.get('cover_photo') else ' cad'}"><img src="{pr['cover']}" alt="{E(pr['title'])}" loading="lazy"></div>
       </a>''')
     # (logo file, name, website). Logos with a website open it in a new tab.
     logos = [('deepshard', 'Deepshard Inc.', 'https://x.com/itsalltruffles'),
@@ -690,11 +690,11 @@ wisp_chapters = [
           </div>
 {gallery([(Wi+'show-night.jpg', 'With a Wisp on show night'), (Wi+'team.jpg', 'The Wisp team'), (Wi+'poster.jpg', 'The Wisp board at the showcase')], P)}'''),
 ]
-build_project(GROUP[1], Wi + 'cad-side.jpg',
+build_project(GROUP[1], Wi + 'weigh-in.jpg',
     'A swarm of small autonomous indoor drones built to light up an interactive experience. I led the mechanical design and the math that sized it to fly.',
     [('107 g', 'per drone, measured'), ('8 min', 'flight time'), ('3', 'drones flew on show night')], wisp_chapters,
     None, PROJECTS[0],
-    team=[('Terra Labs', 'Team'), ('Mechanical design', 'My role'), ('8 engineers', 'Under one semester')], hero_cad=True)
+    team=[('Terra Labs', 'Team'), ('Mechanical design', 'My role'), ('8 engineers', 'Under one semester')])
 
 build_home()
 print('built')

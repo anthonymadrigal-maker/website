@@ -638,14 +638,30 @@ wisp_chapters = [
             <p>I led the mechanical design. On a drone this small, nothing can be decided on its own. A slightly heavier frame needs more thrust, more thrust needs bigger motors or propellers, those draw more current, more current needs a bigger battery, and a bigger battery adds weight again. Every choice pushes on every other one.</p>
             <p>My job was to find a set of choices that closed that loop. That meant the frame and the protective cage, where the electronics sit, which motors and propellers to use, what to print the parts in and how to make them so a whole fleet could be built quickly and repaired between flights.</p>
           </div>
-{gallery([(Wi+'cad-side.jpg', 'The Wisp assembly, side view')], P, 'cad')}
+{gallery([(Wi+'cad-side.jpg', 'The Wisp assembly, side view, with staggered propellers')], P, 'cad')}
+          <p class="gallery-label mono reveal">Staggered, overlapping propellers</p>
+          <div class="split" style="margin-top:1.25rem">
+            <div class="text reveal">
+              <p>To shrink the drone, I let neighboring propellers overlap and mounted them at different heights so their blades can never touch. Pulling the motors closer together shortens the frame, which makes the drone's footprint smaller and cuts a little more mass out of the frame and cage.</p>
+              <p>I limited the overlap to 10% of the propeller diameter. Because the overlap only covers a thin sliver at the tips, that works out to just 3.7% of each propeller's swept area. The air leaving the upper propeller also narrows as it accelerates downward, so the height stagger means part of that sliver is already clear of its wake by the time it reaches the lower propeller. The thrust lost to the overlap is small, and the smaller, lighter frame was worth it.</p>
+            </div>
+            <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
+              <div><b>10% of diameter</b><span>Designed propeller overlap</span></div>
+              <div><b>3.7% of disk area</b><span>Swept area inside the overlap</span></div>
+              <div><b>Staggered heights</b><span>Blades can never collide</span></div>
+            </div>
+          </div>
+          <p class="gallery-label mono reveal">Material</p>
+          <div class="text reveal" style="margin-top:1.25rem">
+            <p>The frame and cage are printed in PPA-CF, a carbon fiber reinforced polyphthalamide. It's a high temperature engineering filament that prints at around 300 °C, and it is far stiffer than everyday plastics for its weight while holding its shape near warm motors and electronics. Stiffness matters on a drone this light, because a frame that flexes makes the flight controller fight vibration.</p>
+          </div>
           <p class="gallery-label mono reveal">From parts to frame</p>
 {gallery([(Wi+'boards.jpg', 'Flight controller boards'), (Wi+'early-frame.jpg', 'An early printed frame'), (Wi+'caged-drone.jpg', 'Wired into its cage'), (Wi+'frame-closeup.jpg', 'The final lattice frame')], P)}'''),
     chapter('numbers', 'The numbers', 'Chapter 03 · The numbers', 'Sizing it to fly.', f'''          <div class="split">
             <div class="text reveal">
               <p>To choose motors, propellers and batteries, I built the calculations that tie them together. Everything starts with weight. I tracked the mass of every component, then matched it against the thrust each motor and propeller pair could make.</p>
               <p>The thrust to weight ratio tells you whether the drone can hover with enough margin to maneuver. The battery's capacity and the current the motors draw at hover give the projected flight time. Each candidate setup was checked against both before anything was ordered.</p>
-              <p>The propellers were a deliberate tradeoff. These drones fly a few feet from an audience, so I chose 2 inch, 4 blade propellers. More, shorter blades spin quieter than fewer long ones, at the cost of some efficiency. The final setup still reached a flight time of about 8 minutes on a 2S 850 mAh battery.</p>
+              <p>The propellers were a deliberate tradeoff. These drones fly a few feet from an audience, so I chose 2 inch, 4 blade propellers. More blades let a propeller make the same thrust at a lower RPM, and lower tip speed is quieter. The cost is efficiency, since each blade runs through air the blade ahead of it just disturbed. The final setup still reached a flight time of about 8 minutes on a 2S 850 mAh battery.</p>
             </div>
             <div class="bom reveal" style="margin:0;grid-template-columns:1fr">
               <div><b>T/W = 4 × T_motor ÷ m·g</b><span>Thrust to weight ratio</span></div>
